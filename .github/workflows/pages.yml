@@ -1,0 +1,124 @@
+# Builds the sleigh geometry with TiGL, bundles the three.js viewer and
+# publishes it to GitHub Pages. Same pipeline as DLR-SL/SaturnV-CPACS.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Required by actions/deploy-pages: `pages` to publish, `id-token` for the
+# OIDC token the deployment is verified with.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  export-models:
+    name: Check and export geometry
+    runs-on: ubuntu-24.04
+    env:
+      TIGL_REF: main
+      TIGL_DIR: /home/runner/tigl
+      # Tessellation accuracy in m; 0.004 gives about 360,000 triangles.
+      TIGL_DEFLECTION: "0.004"
+    steps:
+      - uses: actions/checkout@v4
+
+      # Key the cache on the upstream TiGL commit so a moved branch rebuilds.
+      - name: Resolve TiGL revision
+        id: tigl
+        run: |
+          sha=$(git ls-remote https://github.com/DLR-SC/tigl.git "$TIGL_REF" | cut -f1)
+          test -n "$sha" || { echo "Could not resolve TIGL_REF=$TIGL_REF"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      # pixi launcher, conda environment (OCCT, pythonocc) and compiled TiGL.
+      # A cold build takes ~15-20 min, a restore a couple of minutes.
+      - name: Restore TiGL build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pixi
+            /home/runner/tigl
+          key: tigl-${{ runner.os }}-${{ steps.tigl.outputs.sha }}
+
+      - name: Build TiGL
+        run: bash scripts/build_tigl.sh
+
+      # Validates the dataset against the CPACS 3.5.1 schema, then builds every
+      # component with TiGL (fails if a solid is invalid) and writes the meshes.
+      - name: Validate and export
+        run: |
+          export PATH="$HOME/.pixi/bin:$PATH"
+          curl -fsSL -o /tmp/cpacs_schema.xsd \
+            https://raw.githubusercontent.com/DLR-SL/CPACS/v3.5.1/schema/cpacs_schema.xsd
+          cd "$TIGL_DIR"
+          pixi run -e python-internal python3 - <<'PY'
+          from lxml import etree
+          schema = etree.XMLSchema(etree.parse("/tmp/cpacs_schema.xsd"))
+          doc = etree.parse("${{ github.workspace }}/cpacs/santa_sleigh.xml")
+          if not schema.validate(doc):
+              raise SystemExit("\n".join(str(e) for e in schema.error_log))
+          print("XSD validation against CPACS 3.5.1: OK")
+          PY
+          pixi run -e python-internal python3 "$GITHUB_WORKSPACE/scripts/export_models.py"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: models
+          path: web/public/models/
+          retention-days: 1
+          if-no-files-found: error
+
+  build-web:
+    name: Build viewer
+    runs-on: ubuntu-24.04
+    needs: export-models
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: models
+          path: web/public/models
+
+      - name: Build
+        working-directory: web
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm ci
+          npm run build
+          du -sh dist
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    name: Deploy to Pages
+    runs-on: ubuntu-24.04
+    needs: build-web
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

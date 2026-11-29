@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Santa's sleigh in CPACS</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #050b1f; font-family: Georgia, serif; }
+  canvas { display: block; }
+  #title { position: absolute; top: 18px; width: 100%; text-align: center; color: #fdf3d8;
+           font-size: clamp(22px, 4vw, 46px); letter-spacing: 0.04em; text-shadow: 0 0 18px #ffcf6b88;
+           pointer-events: none; }
+  #info { position: absolute; bottom: 12px; left: 14px; color: #e4ebfa; font: 13px/1.4 system-ui, sans-serif;
+          background: #0a1430b0; padding: 5px 10px; border-radius: 6px; }
+  #load { position: absolute; top: 50%; width: 100%; text-align: center; color: #fff; font: 16px system-ui; }
+  #views { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 50vw; }
+  #views button { background: #0a1430b0; color: #e4ebfa; border: 1px solid #ffffff30; border-radius: 6px;
+                  padding: 4px 10px; font: 13px system-ui, sans-serif; cursor: pointer; }
+  #views button:hover { background: #1b2d5c; }
+  #info a { color: #ffd98a; pointer-events: auto; }
+</style>
+</head>
+<body>
+<div id="title">Merry Christmas, CPACS community!</div>
+<div id="views"></div>
+<div id="info">Santa's sleigh with Rudolph and eight reindeer &middot; a <a href="https://cpacs.de/">CPACS</a> dataset,
+geometry by <a href="https://github.com/DLR-SC/tigl">TiGL</a> &middot; <a href="https://github.com/DLR-SL/SantaSleigh-CPACS">source</a></div>
+<div id="load">loading geometry &hellip;</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
