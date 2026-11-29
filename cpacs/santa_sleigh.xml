@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<cpacs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="cpacs_schema.xsd">
+<cpacs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.cpacs.de/schema/v3_5_1/cpacs_schema.xsd">
     <header>
         <name>Santa's sleigh with reindeer</name>
         <description>Santa Claus in his sleigh with presents, pulled by Rudolph and eight reindeer. Season's greetings to the CPACS community! Geometry only.</description>

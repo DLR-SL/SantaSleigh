@@ -12,6 +12,8 @@ Conventions (CPACS, checked against the cpacs skill references):
 import math
 import xml.etree.ElementTree as ET
 
+SCHEMA_LOCATION = "https://www.cpacs.de/schema/v3_5_1/cpacs_schema.xsd"
+
 # ---------------------------------------------------------------- vector math
 
 
@@ -516,7 +518,7 @@ class Model:
     # ----------------------------------------------------------- output
     def write(self, path, header, model_uid, model_name, model_description, global_el=None):
         root = ET.Element("cpacs", {"xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-                                    "xsi:noNamespaceSchemaLocation": "cpacs_schema.xsd"})
+                                    "xsi:noNamespaceSchemaLocation": SCHEMA_LOCATION})
         root.append(header)
         vehicles = sub_el(root, "vehicles")
         model = sub_el(sub_el(vehicles, "aircraft"), "model", uID=self.uid(model_uid))
