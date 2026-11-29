@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node -e \"require('fs').copyFileSync('../cpacs/santa_sleigh.xml', 'public/santa_sleigh.xml')\"",
     "dev": "vite",
+    "prebuild": "node -e \"require('fs').copyFileSync('../cpacs/santa_sleigh.xml', 'public/santa_sleigh.xml')\"",
     "build": "vite build",
     "preview": "vite preview"
   },

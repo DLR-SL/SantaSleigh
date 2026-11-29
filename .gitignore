@@ -61,3 +61,6 @@ ENV/
 .history/
 .DS_Store
 Thumbs.db
+
+# Copy of the dataset for the download button (npm prebuild/predev)
+web/public/santa_sleigh.xml

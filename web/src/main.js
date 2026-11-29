@@ -77,6 +77,14 @@ model.rotation.x = -Math.PI / 2;
 scene.add(model);
 
 const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 1000);
+// keep the horizontal field of view of a 16:10 screen on narrow (portrait) screens
+function fitFov() {
+  const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(17.5)) * 1.6);
+  const vfov = 2 * Math.atan(Math.tan(hfov / 2) / camera.aspect);
+  camera.fov = Math.min(80, Math.max(35, THREE.MathUtils.radToDeg(vfov)));
+  camera.updateProjectionMatrix();
+}
+fitFov();
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 const VIEWS = {   // camera position, target (three.js coordinates)
@@ -88,17 +96,35 @@ const VIEWS = {   // camera position, target (three.js coordinates)
   rudolph: [[-19.5, 2.8, 4.5], [-15.2, 2.2, 0]],
   top: [[-6, 26, 0.01], [-6, 0, 0]],
 };
-function setView(name) {
-  const [cp, ct] = VIEWS[name] || VIEWS.hero;
-  camera.position.set(...cp); controls.target.set(...ct); controls.update();
+// camera flights between the views: position and target are blended with an ease-in-out curve
+let flight = null;
+function setView(name, animate = false) {
+  const [cp, ct] = VIEWS[name] || VIEWS.front;
+  const toPos = new THREE.Vector3(...cp), toTarget = new THREE.Vector3(...ct);
+  if (!animate) {
+    camera.position.copy(toPos); controls.target.copy(toTarget); controls.update();
+    return;
+  }
+  const dist = camera.position.distanceTo(toPos) + controls.target.distanceTo(toTarget);
+  flight = { t: 0, duration: THREE.MathUtils.clamp(0.9 + dist / 25, 1.2, 2.8),
+             fromPos: camera.position.clone(), fromTarget: controls.target.clone(), toPos, toTarget };
 }
+function fly(dt) {
+  if (!flight) return;
+  flight.t = Math.min(1, flight.t + dt / flight.duration);
+  const k = flight.t < 0.5 ? 4 * flight.t ** 3 : 1 - (-2 * flight.t + 2) ** 3 / 2;   // easeInOutCubic
+  camera.position.lerpVectors(flight.fromPos, flight.toPos, k);
+  controls.target.lerpVectors(flight.fromTarget, flight.toTarget, k);
+  if (flight.t >= 1) flight = null;
+}
+controls.addEventListener('start', () => { flight = null; });   // the user takes over
 setView(view);
 const LABELS = { front: 'Team', hero: 'Sleigh', face: 'Santa', rudolph: 'Rudolph', side: 'Side', top: 'Top' };
 for (const [k, label] of Object.entries(LABELS)) {
-  const b = document.createElement('button'); b.textContent = label; b.onclick = () => setView(k);
+  const b = document.createElement('button'); b.textContent = label; b.onclick = () => setView(k, true);
   document.getElementById('views').appendChild(b);
 }
-if (params.has('clean')) document.getElementById('views').remove();
+if (params.has('clean')) { document.getElementById('views').remove(); document.getElementById('download').remove(); }
 
 const mats = {};
 function material(key) {
@@ -138,7 +164,8 @@ window.ready = true;
 
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
-  const dt = clock.getDelta();
+  const dt = Math.min(clock.getDelta(), 0.25);   // keep flights smooth after a stall
+  fly(dt);
   const p = snowGeo.attributes.position;
   for (let i = 0; i < snowN; i++) {
     let y = p.getY(i) - dt * 0.8; if (y < 0) y += 20;
@@ -149,6 +176,6 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  camera.aspect = innerWidth / innerHeight; fitFov();
   renderer.setSize(innerWidth, innerHeight);
 });
