@@ -63,7 +63,7 @@ few primitives. It contains no meshes and no external CAD files.
 | Path | Contents |
 | --- | --- |
 | `cpacs/` | The dataset. `santa_sleigh.xml` is generated; edit the generator, not the file. |
-| `scripts/` | `build_sleigh.py` (the design: dimensions, poses, colors), `cpacs_writer.py` (building blocks: tubes, ellipsoids, boxes, stations, stick wings, decks, tanks, system and deck elements), `export_models.py` (TiGL check and mesh export), `screenshot.js` (render views to PNG) |
+| `scripts/` | `build_sleigh.py` (the design: dimensions, poses, colors), `cpacs_writer.py` (building blocks: tubes, ellipsoids, boxes, stations, stick wings, decks, tanks, system and deck elements), `export_models.py` (TiGL check and mesh export), `tiglcreator_view.js` (draw everything in TiGLCreator, generated), `screenshot.js` (render views to PNG) |
 | `web/` | three.js viewer, bundled with Vite |
 | `.github/workflows/` | Validation, geometry export and deployment to GitHub Pages |
 
@@ -80,7 +80,13 @@ mirrored sides. If any of them is not valid solid geometry, the script fails. It
 `--step file.stp`, all solids as STEP (about 90 MB). On every push, the workflow installs the official TiGL 3.5.0
 release from conda, validates the dataset against the CPACS 3.5.1 schema and runs this script.
 
-You can also open the file in TiGLCreator: `tiglcreator --filename cpacs/santa_sleigh.xml`.
+To see the complete dataset in TiGLCreator, run the included script. It draws every component in
+its own color; `drawConfiguration()` alone would show only the fuselages and wings, not the decks,
+the present tank and the systems:
+
+```bash
+tiglcreator --filename cpacs/santa_sleigh.xml --script scripts/tiglcreator_view.js
+```
 
 ## License
 
