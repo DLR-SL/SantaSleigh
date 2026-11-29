@@ -3,8 +3,9 @@ triangle meshes for the web viewer.
 
     python scripts/export_models.py [cpacs/santa_sleigh.xml] [--mesh web/public/models] [--step out.stp]
 
-Checks per fuselage and wing (and its mirrored side): the loft builds, the
-shape is one valid solid (BRepCheck) and its volume is positive. Exits with 1
+Checks per fuselage and wing (and its mirrored side) and per system
+component: the geometry builds, is valid (BRepCheck), consists of solids (one
+for fuselages and wings) and has a positive volume. Exits with 1
 if any check fails. Meshes: one little-endian .bin per component (float32
 vertices, then uint32 triangle indices) plus index.json.
 """
@@ -84,6 +85,17 @@ def main():
 
     comps = [("fuselage", cfg.get_fuselage(i)) for i in range(1, cfg.get_fuselage_count() + 1)]
     comps += [("wing", cfg.get_wing(i)) for i in range(1, cfg.get_wing_count() + 1)]
+    # instances of system elements (generic systems); TiGL registers them in its uID manager
+    uid_mgr = cfg.get_uidmanager()
+    systems = "/cpacs/vehicles/aircraft/model[1]/systems/genericSystems"
+    n_sys = tixi.getNamedChildrenCount(systems, "genericSystem") if tixi.checkElement(systems) else 0
+    for i in range(1, n_sys + 1):
+        base = f"{systems}/genericSystem[{i}]/components"
+        if not tixi.checkElement(base):
+            continue
+        for k in range(1, tixi.getNamedChildrenCount(base, "component") + 1):
+            uid = tixi.getTextAttribute(f"{base}/component[{k}]", "uID")
+            comps.append(("component", uid_mgr.get_geometric_component(uid)))
 
     problems, shapes, index, total_vol = [], [], [], 0.0
     if args.mesh:
@@ -93,7 +105,7 @@ def main():
         uid = c.get_uid()
         try:
             variants = [("", c.get_loft())]
-            if c.get_symmetry_axis() != tigl3.configuration.TIGL_NO_SYMMETRY:
+            if kind != "component" and c.get_symmetry_axis() != tigl3.configuration.TIGL_NO_SYMMETRY:
                 # base-class call: the SWIG overload of CCPACSWing.get_mirrored_loft() fails from Python
                 variants.append(("_mirrored", tigl3.configuration.CTiglRelativelyPositionedComponent.get_mirrored_loft(c)))
         except Exception as exc:     # noqa: BLE001
@@ -106,7 +118,8 @@ def main():
             brepgprop.VolumeProperties(shape, props)
             vol = props.Mass()
             ns = solids(shape)
-            if not ok or vol <= 0 or ns != 1:
+            # a fuselage or wing is one solid; a system component has one solid per shape of its element
+            if not ok or vol <= 0 or ns < 1 or (kind != "component" and ns != 1):
                 problems.append(f"{uid}{suffix}: valid={ok} solids={ns} volume={vol:.3e}")
             total_vol += vol
             bb = Bnd_Box()
@@ -123,7 +136,8 @@ def main():
                     fh.write(struct.pack(f"<{3 * len(t)}I", *[i for tr in t for i in tr]))
                 index.append({"uid": uid, "file": fn, "verts": len(v), "tris": len(t)})
     print(f"components: {len(comps)} ({sum(k == 'fuselage' for k, _ in comps)} fuselages, "
-          f"{sum(k == 'wing' for k, _ in comps)} wings), solids built: {len(shapes)}")
+          f"{sum(k == 'wing' for k, _ in comps)} wings, {sum(k == 'component' for k, _ in comps)} system components), "
+          f"bodies built: {len(shapes)}")
     print(f"bounding box: x {gmin[0]:.2f} .. {gmax[0]:.2f}, y {gmin[1]:.2f} .. {gmax[1]:.2f}, "
           f"z {gmin[2]:.2f} .. {gmax[2]:.2f} m; total volume {total_vol:.3f} m^3")
     if args.mesh:

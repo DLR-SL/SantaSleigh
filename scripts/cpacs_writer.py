@@ -145,6 +145,118 @@ def naca4_points(code, points_per_side):
     return ordered
 
 
+def tube_sections(path, widths, heights, up=(0.0, 1.0, 0.0), samples=1, round_ends=(False, False)):
+    """Sections of a body along a 3D path: each profile is turned
+    perpendicular to the path, its width axis follows `up`."""
+    if samples > 1:
+        pts = catmull_rom(path, samples)
+        ws = [p[0] for p in catmull_rom([(w,) for w in widths], samples)]
+        hs = [p[0] for p in catmull_rom([(h,) for h in heights], samples)]
+    else:
+        pts, ws, hs = list(path), list(widths), list(heights)
+    tans = tangents(pts)
+    if round_ends[0]:   # small dome in front of the first station
+        r = 0.5 * min(ws[0], hs[0])
+        pts = [sub(pts[0], mul(tans[0], 0.75 * r)), sub(pts[0], mul(tans[0], 0.35 * r))] + pts
+        ws = [0.0, 0.75 * ws[0]] + ws
+        hs = [0.0, 0.75 * hs[0]] + hs
+        tans = [tans[0], tans[0]] + tans
+    if round_ends[1]:
+        r = 0.5 * min(ws[-1], hs[-1])
+        pts = pts + [add(pts[-1], mul(tans[-1], 0.35 * r)), add(pts[-1], mul(tans[-1], 0.75 * r))]
+        ws = ws + [0.75 * ws[-1], 0.0]
+        hs = hs + [0.75 * hs[-1], 0.0]
+        tans = tans + [tans[-1], tans[-1]]
+    sections = []
+    for p, t, w, h in zip(pts, tans, ws, hs):
+        m = columns(*frame(t, up))
+        ang = euler_xyz(m)
+        check_euler(m, ang)
+        sections.append({"pos": p, "rot": ang, "w": w, "h": h})
+    return sections
+
+
+def oriented(axis, up=(0.0, 1.0, 0.0)):
+    """Rotation angles that turn local x onto `axis` and local y towards `up`."""
+    m = columns(*frame(axis, up))
+    ang = euler_xyz(m)
+    check_euler(m, ang)
+    return ang
+
+
+def write_sections(model, parent, uid, sections, profile):
+    """<sections> of a fuselage or multi-segment shape; returns the element uIDs."""
+    secs = sub_el(parent, "sections")
+    element_uids = []
+    for i, s in enumerate(sections):
+        su = model.uid(f"{uid}_sec{i + 1}")
+        sec = sub_el(secs, "section", uID=su)
+        sname = s.get("name", f"station {i + 1}")
+        sub_el(sec, "name", sname)
+        transformation(sec, rotation=s.get("rot"), translation=s.get("pos"))
+        eu = model.uid(f"{su}_el")
+        el = sub_el(sub_el(sec, "elements"), "element", uID=eu)
+        sub_el(el, "name", f"{sname} element")
+        sub_el(el, "profileUID", s.get("profile", profile))
+        transformation(el, scaling=(1.0, s["w"], s["h"]), translation=s.get("el_pos"))
+        element_uids.append(eu)
+    return element_uids
+
+
+def write_segments(model, parent, uid, element_uids):
+    segs = sub_el(parent, "segments")
+    for i in range(len(element_uids) - 1):
+        s = sub_el(segs, "segment", uID=model.uid(f"{uid}_seg{i + 1}"))
+        sub_el(s, "name", f"segment {i + 1}")
+        sub_el(s, "fromElementUID", element_uids[i])
+        sub_el(s, "toElementUID", element_uids[i + 1])
+
+
+class SystemElement:
+    """A predefined geometry (vehicles/systemElements/genericElements/genericElement)
+    that components instantiate by reference. Coordinates are local to the element."""
+
+    def __init__(self, model, uid, name, color, description=None, mass=None):
+        self.model, self.uid, self.color = model, model.uid(uid), color
+        self.el = ET.Element("genericElement", uID=self.uid)
+        sub_el(self.el, "name", name)
+        if description:
+            sub_el(self.el, "description", description)
+        self.geometry = sub_el(self.el, "geometry")
+        self._ellipsoids = self._shapes = None
+        if mass is not None:
+            sub_el(sub_el(self.el, "mass"), "mass", fmt(mass))
+        self.n_shapes = 0
+
+    def _shape(self, sections, profile):
+        if self._shapes is None:
+            self._shapes = sub_el(self.geometry, "multiSegmentShapes")
+        self.n_shapes += 1
+        uid = f"{self.uid}_shape{self.n_shapes}"
+        shape = sub_el(self._shapes, "multiSegmentShape")
+        euids = write_sections(self.model, shape, uid, sections, profile)
+        write_segments(self.model, shape, uid, euids)
+
+    def tube(self, path, widths, heights, profile="prof_round", **kw):
+        self._shape(tube_sections(path, widths, heights, **kw), profile)
+
+    def stations(self, stations, profile):
+        """Body along +x: stations (x, w, h, z_center, name)."""
+        self._shape([{"pos": (x, 0.0, zc), "w": w, "h": h, "name": n} for x, w, h, zc, n in stations], profile)
+
+    def ellipsoid(self, center, axis, a, b, c, up=(0.0, 1.0, 0.0)):
+        """Native ellipsoid: semi-axis a along `axis`, b towards `up`, c along the third axis."""
+        if self._ellipsoids is None:
+            self._ellipsoids = sub_el(self.geometry, "ellipsoids")
+        e = sub_el(self._ellipsoids, "ellipsoid")
+        sub_el(e, "radiusX", fmt(a))
+        if abs(b - a) > 1e-12:
+            sub_el(e, "radiusY", fmt(b))
+        if abs(c - a) > 1e-12:
+            sub_el(e, "radiusZ", fmt(c))
+        transformation(e, rotation=oriented(axis, up), translation=center)
+
+
 # ------------------------------------------------------------------ XML layer
 
 def fmt(v):
@@ -192,6 +304,8 @@ class Model:
         self.wings = []
         self.uids = set()
         self.components = []          # (uid, kind, name, color key)
+        self.system_elements = []     # SystemElement
+        self.generic_systems = []     # Element
 
     def uid(self, u):
         if u in self.uids:
@@ -250,13 +364,8 @@ class Model:
         self.components.append((uid, tag, name, color))
         return c
 
-    def _segments(self, comp, uid, element_uids, seg_names=None):
-        segs = sub_el(comp, "segments")
-        for i in range(len(element_uids) - 1):
-            s = sub_el(segs, "segment", uID=self.uid(f"{uid}_seg{i + 1}"))
-            sub_el(s, "name", f"segment {i + 1}")
-            sub_el(s, "fromElementUID", element_uids[i])
-            sub_el(s, "toElementUID", element_uids[i + 1])
+    def _segments(self, comp, uid, element_uids):
+        write_segments(self, comp, uid, element_uids)
 
     def fuselage_sections(self, uid, name, sections, profile, color, parent=None, origin=(0, 0, 0),
                           symmetry=None, description=None):
@@ -265,20 +374,7 @@ class Model:
         scaling y/z for a unit profile), name (optional)."""
         comp = self._component("fuselage", uid, name, description, parent, symmetry, color)
         transformation(comp, translation=origin, ref_type="absLocal" if parent else None)
-        secs = sub_el(comp, "sections")
-        element_uids = []
-        for i, s in enumerate(sections):
-            su = self.uid(f"{uid}_sec{i + 1}")
-            sec = sub_el(secs, "section", uID=su)
-            sub_el(sec, "name", s.get("name", f"station {i + 1}"))
-            transformation(sec, rotation=s.get("rot"), translation=s.get("pos"))
-            els = sub_el(sec, "elements")
-            eu = self.uid(f"{su}_el")
-            el = sub_el(els, "element", uID=eu)
-            sub_el(el, "name", f"{s.get('name', f'station {i + 1}')} element")
-            sub_el(el, "profileUID", s.get("profile", profile))
-            transformation(el, scaling=(1.0, s["w"], s["h"]), translation=s.get("el_pos"))
-            element_uids.append(eu)
+        element_uids = write_sections(self, comp, uid, sections, profile)
         self._segments(comp, uid, element_uids)
         self.fuselages.append(comp)
         return comp
@@ -319,33 +415,8 @@ class Model:
 
     def tube(self, uid, name, path, widths, heights, color, profile="prof_round", parent=None,
              symmetry=None, description=None, up=(0.0, 1.0, 0.0), samples=1, round_ends=(False, False)):
-        """Body along a 3D path. Each profile is turned perpendicular to the
-        path; its width axis follows `up` (made orthogonal to the path)."""
-        if samples > 1:
-            pts = catmull_rom(path, samples)
-            ws = [p[0] for p in catmull_rom([(w,) for w in widths], samples)]
-            hs = [p[0] for p in catmull_rom([(h,) for h in heights], samples)]
-        else:
-            pts, ws, hs = list(path), list(widths), list(heights)
-        tans = tangents(pts)
-        if round_ends[0]:   # small dome in front of the first station
-            r = 0.5 * min(ws[0], hs[0])
-            pts = [sub(pts[0], mul(tans[0], 0.75 * r)), sub(pts[0], mul(tans[0], 0.35 * r))] + pts
-            ws = [0.0, 0.75 * ws[0]] + ws
-            hs = [0.0, 0.75 * hs[0]] + hs
-            tans = [tans[0], tans[0]] + tans
-        if round_ends[1]:
-            r = 0.5 * min(ws[-1], hs[-1])
-            pts = pts + [add(pts[-1], mul(tans[-1], 0.35 * r)), add(pts[-1], mul(tans[-1], 0.75 * r))]
-            ws = ws + [0.75 * ws[-1], 0.0]
-            hs = hs + [0.75 * hs[-1], 0.0]
-            tans = tans + [tans[-1], tans[-1]]
-        sections = []
-        for p, t, w, h in zip(pts, tans, ws, hs):
-            m = columns(*frame(t, up))
-            ang = euler_xyz(m)
-            check_euler(m, ang)
-            sections.append({"pos": p, "rot": ang, "w": w, "h": h})
+        """Fuselage along a 3D path (see tube_sections)."""
+        sections = tube_sections(path, widths, heights, up, samples, round_ends)
         return self.fuselage_sections(uid, name, sections, profile, color, parent=parent,
                                       symmetry=symmetry, description=description)
 
@@ -414,6 +485,34 @@ class Model:
         self.wings.append(comp)
         return comp
 
+    # ----------------------------------------------------------- systems
+    def system_element(self, uid, name, color, description=None, mass=None):
+        e = SystemElement(self, uid, name, color, description, mass)
+        self.system_elements.append(e)
+        return e
+
+    def generic_system(self, uid, name, description=None):
+        g = ET.Element("genericSystem", uID=self.uid(uid))
+        sub_el(g, "name", name)
+        if description:
+            sub_el(g, "description", description)
+        sub_el(g, "components")
+        self.generic_systems.append(g)
+        return g
+
+    def component(self, system, uid, name, element, translation, rotation=None, parent=None, description=None):
+        """Instance of a system element, placed by a rigid transformation."""
+        c = sub_el(system.find("components"), "component", uID=self.uid(uid))
+        sub_el(c, "name", name)
+        if description:
+            sub_el(c, "description", description)
+        sub_el(c, "systemElementUID", element.uid)
+        if parent:
+            sub_el(c, "parentUID", parent)
+        transformation(c, rotation=rotation, translation=translation)
+        self.components.append((uid, "component", name, element.color))
+        return c
+
     # ----------------------------------------------------------- output
     def write(self, path, header, model_uid, model_name, model_description, global_el=None):
         root = ET.Element("cpacs", {"xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
@@ -429,6 +528,8 @@ class Model:
         if self.wings:
             w = sub_el(model, "wings")
             w.extend(self.wings)
+        if self.generic_systems:
+            sub_el(sub_el(model, "systems"), "genericSystems").extend(self.generic_systems)
         if global_el is not None:
             model.append(global_el)
         profiles = sub_el(vehicles, "profiles")
@@ -436,6 +537,8 @@ class Model:
             sub_el(profiles, "fuselageProfiles").extend(self.fuselage_profiles)
         if self.wing_airfoils:
             sub_el(profiles, "wingAirfoils").extend(self.wing_airfoils)
+        if self.system_elements:
+            sub_el(sub_el(vehicles, "systemElements"), "genericElements").extend(e.el for e in self.system_elements)
         ET.indent(root, space="    ")
         with open(path, "wb") as fh:
             fh.write(b'<?xml version="1.0" encoding="UTF-8"?>\n')

@@ -219,1170 +219,410 @@
   "name": "Bow loop",
   "color": "santa_red"
  },
- "donner_torso": {
-  "kind": "fuselage",
-  "name": "Donner body",
+ "donner_body": {
+  "kind": "component",
+  "name": "Donner: Body",
   "color": "fur"
  },
- "donner_head": {
-  "kind": "fuselage",
-  "name": "Donner head and neck",
-  "color": "fur"
+ "donner_hooves": {
+  "kind": "component",
+  "name": "Donner: Hooves",
+  "color": "hoof"
  },
- "donner_nose": {
-  "kind": "fuselage",
-  "name": "Donner nose",
+ "donner_face": {
+  "kind": "component",
+  "name": "Donner: Eyes and nose",
   "color": "black"
  },
- "donner_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "donner_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "donner_ears": {
+  "kind": "component",
+  "name": "Donner: Ears",
   "color": "fur_dark"
  },
- "donner_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "donner_antlers": {
+  "kind": "component",
+  "name": "Donner: Antlers",
   "color": "antler"
- },
- "donner_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "donner_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "donner_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "donner_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "donner_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "donner_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "donner_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "donner_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "donner_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "donner_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "donner_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "donner_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "donner_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "donner_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "donner_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "donner_tail": {
-  "kind": "fuselage",
-  "name": "Donner tail",
+  "kind": "component",
+  "name": "Donner: Tail",
   "color": "white"
  },
- "donner_collar": {
-  "kind": "fuselage",
-  "name": "Donner collar",
+ "donner_harness": {
+  "kind": "component",
+  "name": "Donner: Collar and belly band",
   "color": "santa_red"
  },
  "donner_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Donner: Bell",
   "color": "gold"
- },
- "donner_band": {
-  "kind": "fuselage",
-  "name": "Donner belly band",
-  "color": "santa_red"
  },
  "donner_trace_r": {
   "kind": "fuselage",
   "name": "Donner trace",
   "color": "leather"
  },
- "blitzen_torso": {
-  "kind": "fuselage",
-  "name": "Blitzen body",
+ "blitzen_body": {
+  "kind": "component",
+  "name": "Blitzen: Body",
   "color": "fur"
  },
- "blitzen_head": {
-  "kind": "fuselage",
-  "name": "Blitzen head and neck",
-  "color": "fur"
+ "blitzen_hooves": {
+  "kind": "component",
+  "name": "Blitzen: Hooves",
+  "color": "hoof"
  },
- "blitzen_nose": {
-  "kind": "fuselage",
-  "name": "Blitzen nose",
+ "blitzen_face": {
+  "kind": "component",
+  "name": "Blitzen: Eyes and nose",
   "color": "black"
  },
- "blitzen_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "blitzen_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "blitzen_ears": {
+  "kind": "component",
+  "name": "Blitzen: Ears",
   "color": "fur_dark"
  },
- "blitzen_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "blitzen_antlers": {
+  "kind": "component",
+  "name": "Blitzen: Antlers",
   "color": "antler"
- },
- "blitzen_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "blitzen_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "blitzen_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "blitzen_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "blitzen_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "blitzen_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "blitzen_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "blitzen_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "blitzen_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "blitzen_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "blitzen_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "blitzen_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "blitzen_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "blitzen_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "blitzen_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "blitzen_tail": {
-  "kind": "fuselage",
-  "name": "Blitzen tail",
+  "kind": "component",
+  "name": "Blitzen: Tail",
   "color": "white"
  },
- "blitzen_collar": {
-  "kind": "fuselage",
-  "name": "Blitzen collar",
+ "blitzen_harness": {
+  "kind": "component",
+  "name": "Blitzen: Collar and belly band",
   "color": "santa_red"
  },
  "blitzen_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Blitzen: Bell",
   "color": "gold"
- },
- "blitzen_band": {
-  "kind": "fuselage",
-  "name": "Blitzen belly band",
-  "color": "santa_red"
  },
  "blitzen_trace_l": {
   "kind": "fuselage",
   "name": "Blitzen trace",
   "color": "leather"
  },
- "comet_torso": {
-  "kind": "fuselage",
-  "name": "Comet body",
+ "comet_body": {
+  "kind": "component",
+  "name": "Comet: Body",
   "color": "fur"
  },
- "comet_head": {
-  "kind": "fuselage",
-  "name": "Comet head and neck",
-  "color": "fur"
+ "comet_hooves": {
+  "kind": "component",
+  "name": "Comet: Hooves",
+  "color": "hoof"
  },
- "comet_nose": {
-  "kind": "fuselage",
-  "name": "Comet nose",
+ "comet_face": {
+  "kind": "component",
+  "name": "Comet: Eyes and nose",
   "color": "black"
  },
- "comet_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "comet_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "comet_ears": {
+  "kind": "component",
+  "name": "Comet: Ears",
   "color": "fur_dark"
  },
- "comet_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "comet_antlers": {
+  "kind": "component",
+  "name": "Comet: Antlers",
   "color": "antler"
- },
- "comet_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "comet_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "comet_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "comet_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "comet_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "comet_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "comet_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "comet_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "comet_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "comet_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "comet_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "comet_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "comet_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "comet_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "comet_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "comet_tail": {
-  "kind": "fuselage",
-  "name": "Comet tail",
+  "kind": "component",
+  "name": "Comet: Tail",
   "color": "white"
  },
- "comet_collar": {
-  "kind": "fuselage",
-  "name": "Comet collar",
+ "comet_harness": {
+  "kind": "component",
+  "name": "Comet: Collar and belly band",
   "color": "santa_red"
  },
  "comet_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Comet: Bell",
   "color": "gold"
- },
- "comet_band": {
-  "kind": "fuselage",
-  "name": "Comet belly band",
-  "color": "santa_red"
  },
  "comet_trace_r": {
   "kind": "fuselage",
   "name": "Comet trace",
   "color": "leather"
  },
- "cupid_torso": {
-  "kind": "fuselage",
-  "name": "Cupid body",
+ "cupid_body": {
+  "kind": "component",
+  "name": "Cupid: Body",
   "color": "fur"
  },
- "cupid_head": {
-  "kind": "fuselage",
-  "name": "Cupid head and neck",
-  "color": "fur"
+ "cupid_hooves": {
+  "kind": "component",
+  "name": "Cupid: Hooves",
+  "color": "hoof"
  },
- "cupid_nose": {
-  "kind": "fuselage",
-  "name": "Cupid nose",
+ "cupid_face": {
+  "kind": "component",
+  "name": "Cupid: Eyes and nose",
   "color": "black"
  },
- "cupid_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "cupid_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "cupid_ears": {
+  "kind": "component",
+  "name": "Cupid: Ears",
   "color": "fur_dark"
  },
- "cupid_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "cupid_antlers": {
+  "kind": "component",
+  "name": "Cupid: Antlers",
   "color": "antler"
- },
- "cupid_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "cupid_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "cupid_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "cupid_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "cupid_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "cupid_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "cupid_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "cupid_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "cupid_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "cupid_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "cupid_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "cupid_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "cupid_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "cupid_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "cupid_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "cupid_tail": {
-  "kind": "fuselage",
-  "name": "Cupid tail",
+  "kind": "component",
+  "name": "Cupid: Tail",
   "color": "white"
  },
- "cupid_collar": {
-  "kind": "fuselage",
-  "name": "Cupid collar",
+ "cupid_harness": {
+  "kind": "component",
+  "name": "Cupid: Collar and belly band",
   "color": "santa_red"
  },
  "cupid_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Cupid: Bell",
   "color": "gold"
- },
- "cupid_band": {
-  "kind": "fuselage",
-  "name": "Cupid belly band",
-  "color": "santa_red"
  },
  "cupid_trace_l": {
   "kind": "fuselage",
   "name": "Cupid trace",
   "color": "leather"
  },
- "prancer_torso": {
-  "kind": "fuselage",
-  "name": "Prancer body",
+ "prancer_body": {
+  "kind": "component",
+  "name": "Prancer: Body",
   "color": "fur"
  },
- "prancer_head": {
-  "kind": "fuselage",
-  "name": "Prancer head and neck",
-  "color": "fur"
+ "prancer_hooves": {
+  "kind": "component",
+  "name": "Prancer: Hooves",
+  "color": "hoof"
  },
- "prancer_nose": {
-  "kind": "fuselage",
-  "name": "Prancer nose",
+ "prancer_face": {
+  "kind": "component",
+  "name": "Prancer: Eyes and nose",
   "color": "black"
  },
- "prancer_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "prancer_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "prancer_ears": {
+  "kind": "component",
+  "name": "Prancer: Ears",
   "color": "fur_dark"
  },
- "prancer_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "prancer_antlers": {
+  "kind": "component",
+  "name": "Prancer: Antlers",
   "color": "antler"
- },
- "prancer_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "prancer_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "prancer_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "prancer_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "prancer_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "prancer_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "prancer_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "prancer_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "prancer_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "prancer_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "prancer_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "prancer_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "prancer_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "prancer_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "prancer_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "prancer_tail": {
-  "kind": "fuselage",
-  "name": "Prancer tail",
+  "kind": "component",
+  "name": "Prancer: Tail",
   "color": "white"
  },
- "prancer_collar": {
-  "kind": "fuselage",
-  "name": "Prancer collar",
+ "prancer_harness": {
+  "kind": "component",
+  "name": "Prancer: Collar and belly band",
   "color": "santa_red"
  },
  "prancer_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Prancer: Bell",
   "color": "gold"
- },
- "prancer_band": {
-  "kind": "fuselage",
-  "name": "Prancer belly band",
-  "color": "santa_red"
  },
  "prancer_trace_r": {
   "kind": "fuselage",
   "name": "Prancer trace",
   "color": "leather"
  },
- "vixen_torso": {
-  "kind": "fuselage",
-  "name": "Vixen body",
+ "vixen_body": {
+  "kind": "component",
+  "name": "Vixen: Body",
   "color": "fur"
  },
- "vixen_head": {
-  "kind": "fuselage",
-  "name": "Vixen head and neck",
-  "color": "fur"
+ "vixen_hooves": {
+  "kind": "component",
+  "name": "Vixen: Hooves",
+  "color": "hoof"
  },
- "vixen_nose": {
-  "kind": "fuselage",
-  "name": "Vixen nose",
+ "vixen_face": {
+  "kind": "component",
+  "name": "Vixen: Eyes and nose",
   "color": "black"
  },
- "vixen_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "vixen_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "vixen_ears": {
+  "kind": "component",
+  "name": "Vixen: Ears",
   "color": "fur_dark"
  },
- "vixen_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "vixen_antlers": {
+  "kind": "component",
+  "name": "Vixen: Antlers",
   "color": "antler"
- },
- "vixen_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "vixen_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "vixen_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "vixen_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "vixen_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "vixen_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "vixen_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "vixen_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "vixen_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "vixen_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "vixen_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "vixen_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "vixen_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "vixen_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "vixen_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "vixen_tail": {
-  "kind": "fuselage",
-  "name": "Vixen tail",
+  "kind": "component",
+  "name": "Vixen: Tail",
   "color": "white"
  },
- "vixen_collar": {
-  "kind": "fuselage",
-  "name": "Vixen collar",
+ "vixen_harness": {
+  "kind": "component",
+  "name": "Vixen: Collar and belly band",
   "color": "santa_red"
  },
  "vixen_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Vixen: Bell",
   "color": "gold"
- },
- "vixen_band": {
-  "kind": "fuselage",
-  "name": "Vixen belly band",
-  "color": "santa_red"
  },
  "vixen_trace_l": {
   "kind": "fuselage",
   "name": "Vixen trace",
   "color": "leather"
  },
- "dasher_torso": {
-  "kind": "fuselage",
-  "name": "Dasher body",
+ "dasher_body": {
+  "kind": "component",
+  "name": "Dasher: Body",
   "color": "fur"
  },
- "dasher_head": {
-  "kind": "fuselage",
-  "name": "Dasher head and neck",
-  "color": "fur"
+ "dasher_hooves": {
+  "kind": "component",
+  "name": "Dasher: Hooves",
+  "color": "hoof"
  },
- "dasher_nose": {
-  "kind": "fuselage",
-  "name": "Dasher nose",
+ "dasher_face": {
+  "kind": "component",
+  "name": "Dasher: Eyes and nose",
   "color": "black"
  },
- "dasher_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "dasher_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "dasher_ears": {
+  "kind": "component",
+  "name": "Dasher: Ears",
   "color": "fur_dark"
  },
- "dasher_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "dasher_antlers": {
+  "kind": "component",
+  "name": "Dasher: Antlers",
   "color": "antler"
- },
- "dasher_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dasher_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dasher_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "dasher_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "dasher_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "dasher_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "dasher_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "dasher_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "dasher_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "dasher_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dasher_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dasher_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "dasher_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "dasher_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "dasher_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "dasher_tail": {
-  "kind": "fuselage",
-  "name": "Dasher tail",
+  "kind": "component",
+  "name": "Dasher: Tail",
   "color": "white"
  },
- "dasher_collar": {
-  "kind": "fuselage",
-  "name": "Dasher collar",
+ "dasher_harness": {
+  "kind": "component",
+  "name": "Dasher: Collar and belly band",
   "color": "santa_red"
  },
  "dasher_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Dasher: Bell",
   "color": "gold"
- },
- "dasher_band": {
-  "kind": "fuselage",
-  "name": "Dasher belly band",
-  "color": "santa_red"
  },
  "dasher_trace_r": {
   "kind": "fuselage",
   "name": "Dasher trace",
   "color": "leather"
  },
- "dancer_torso": {
-  "kind": "fuselage",
-  "name": "Dancer body",
+ "dancer_body": {
+  "kind": "component",
+  "name": "Dancer: Body",
   "color": "fur"
  },
- "dancer_head": {
-  "kind": "fuselage",
-  "name": "Dancer head and neck",
-  "color": "fur"
+ "dancer_hooves": {
+  "kind": "component",
+  "name": "Dancer: Hooves",
+  "color": "hoof"
  },
- "dancer_nose": {
-  "kind": "fuselage",
-  "name": "Dancer nose",
+ "dancer_face": {
+  "kind": "component",
+  "name": "Dancer: Eyes and nose",
   "color": "black"
  },
- "dancer_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "dancer_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "dancer_ears": {
+  "kind": "component",
+  "name": "Dancer: Ears",
   "color": "fur_dark"
  },
- "dancer_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "dancer_antlers": {
+  "kind": "component",
+  "name": "Dancer: Antlers",
   "color": "antler"
- },
- "dancer_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dancer_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dancer_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "dancer_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "dancer_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "dancer_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "dancer_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "dancer_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "dancer_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "dancer_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dancer_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "dancer_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "dancer_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "dancer_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "dancer_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "dancer_tail": {
-  "kind": "fuselage",
-  "name": "Dancer tail",
+  "kind": "component",
+  "name": "Dancer: Tail",
   "color": "white"
  },
- "dancer_collar": {
-  "kind": "fuselage",
-  "name": "Dancer collar",
+ "dancer_harness": {
+  "kind": "component",
+  "name": "Dancer: Collar and belly band",
   "color": "santa_red"
  },
  "dancer_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Dancer: Bell",
   "color": "gold"
- },
- "dancer_band": {
-  "kind": "fuselage",
-  "name": "Dancer belly band",
-  "color": "santa_red"
  },
  "dancer_trace_l": {
   "kind": "fuselage",
   "name": "Dancer trace",
   "color": "leather"
  },
- "rudolph_torso": {
-  "kind": "fuselage",
-  "name": "Rudolph body",
+ "rudolph_body": {
+  "kind": "component",
+  "name": "Rudolph: Body",
   "color": "fur"
  },
- "rudolph_head": {
-  "kind": "fuselage",
-  "name": "Rudolph head and neck",
-  "color": "fur"
+ "rudolph_hooves": {
+  "kind": "component",
+  "name": "Rudolph: Hooves",
+  "color": "hoof"
  },
- "rudolph_nose": {
-  "kind": "fuselage",
-  "name": "Rudolph's red nose",
-  "color": "rudolph_red"
- },
- "rudolph_eye_l": {
-  "kind": "fuselage",
-  "name": "Eye",
+ "rudolph_face": {
+  "kind": "component",
+  "name": "Rudolph: Eyes and nose",
   "color": "black"
  },
- "rudolph_ear_l": {
-  "kind": "fuselage",
-  "name": "Ear",
+ "rudolph_ears": {
+  "kind": "component",
+  "name": "Rudolph: Ears",
   "color": "fur_dark"
  },
- "rudolph_antler_l": {
-  "kind": "wing",
-  "name": "Antler beam",
+ "rudolph_antlers": {
+  "kind": "component",
+  "name": "Rudolph: Antlers",
   "color": "antler"
- },
- "rudolph_antler_l_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "rudolph_antler_l_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "rudolph_leg_fl": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "rudolph_hoof_fl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "rudolph_leg_hl": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "rudolph_hoof_hl": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "rudolph_eye_r": {
-  "kind": "fuselage",
-  "name": "Eye",
-  "color": "black"
- },
- "rudolph_ear_r": {
-  "kind": "fuselage",
-  "name": "Ear",
-  "color": "fur_dark"
- },
- "rudolph_antler_r": {
-  "kind": "wing",
-  "name": "Antler beam",
-  "color": "antler"
- },
- "rudolph_antler_r_tine1": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "rudolph_antler_r_tine2": {
-  "kind": "wing",
-  "name": "Antler tine",
-  "color": "antler"
- },
- "rudolph_leg_fr": {
-  "kind": "fuselage",
-  "name": "Front leg",
-  "color": "fur"
- },
- "rudolph_hoof_fr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
- },
- "rudolph_leg_hr": {
-  "kind": "fuselage",
-  "name": "Hind leg",
-  "color": "fur"
- },
- "rudolph_hoof_hr": {
-  "kind": "fuselage",
-  "name": "Hoof",
-  "color": "hoof"
  },
  "rudolph_tail": {
-  "kind": "fuselage",
-  "name": "Rudolph tail",
+  "kind": "component",
+  "name": "Rudolph: Tail",
   "color": "white"
  },
- "rudolph_collar": {
-  "kind": "fuselage",
-  "name": "Rudolph collar",
+ "rudolph_harness": {
+  "kind": "component",
+  "name": "Rudolph: Collar and belly band",
   "color": "santa_red"
  },
  "rudolph_bell": {
-  "kind": "fuselage",
-  "name": "Bell",
+  "kind": "component",
+  "name": "Rudolph: Bell",
   "color": "gold"
  },
- "rudolph_band": {
-  "kind": "fuselage",
-  "name": "Rudolph belly band",
-  "color": "santa_red"
+ "rudolph_nose": {
+  "kind": "component",
+  "name": "Rudolph: Red nose",
+  "color": "rudolph_red"
  },
  "rudolph_trace_l": {
   "kind": "fuselage",

@@ -4,8 +4,9 @@
 
 Coordinate system (CPACS): x points backwards (the team flies towards -x),
 y to the right, z up; ground (runner bottom) at z = 0. Lengths in m.
-The sleigh body is the top of one hierarchy (sleigh parts use it as
-parentUID); every reindeer torso is the top of its own hierarchy.
+The sleigh body is the top of the hierarchy (sleigh parts use it as
+parentUID). The reindeer are generic systems whose components instantiate
+shared system elements.
 """
 import math
 import os
@@ -34,20 +35,6 @@ m.rectangle_profile("prof_box", "Gift box profile", corner_radius=0.04,
 m.point_list_airfoil("af_strut", "NACA 0020", naca4_points("0020", 20),
                      description="Symmetric airfoil for the runner struts, from cpacs_geometry.py")
 
-
-def ellipse_airfoil(thickness, n=24):
-    """Elliptic cross section in CPACS order: TE -> lower -> LE -> upper -> TE."""
-    pts = []
-    for i in range(2 * n + 1):
-        t = -math.pi * i / n            # 0 .. -2 pi: lower side first
-        pts.append((0.5 * (1.0 + math.cos(t)), 0.5 * thickness * math.sin(t)))
-    pts[0] = pts[-1] = (1.0, 0.0)
-    pts[n] = (0.0, 0.0)
-    return pts
-
-
-m.point_list_airfoil("af_antler", "Antler cross section", ellipse_airfoil(0.75),
-                     description="Ellipse with 75 % thickness for antler beams and tines")
 
 # ======================================================================= sleigh
 SLEIGH = "sleigh_body"
@@ -231,66 +218,89 @@ def gang_point(x):
     return lerp(HITCH, GANG_END, t)
 
 
+# ---------------------------------------------------------------------------
+# The reindeer share their geometry: every part is defined once as a system
+# element (vehicles/systemElements) in reindeer coordinates, and each reindeer
+# instantiates it as a component of its own generic system. Only the legs come
+# in two poses (A and B, mirrored gaits) so that the pairs do not move in step.
+
+def body_element(pose):
+    e = m.system_element(f"el_reindeer_body_{pose.lower()}", f"Reindeer body, pose {pose}", "fur", mass=110.0,
+                         description="Torso, head and neck and four legs of a reindeer in flying gallop")
+    e.stations(TORSO, "prof_body")
+    e.tube([(x, 0.0, z) for x, z, _, _ in HEAD], [w for _, _, w, _ in HEAD], [h for _, _, _, h in HEAD])
+    hooves = []
+    for s in (-1, 1):
+        for leg, pts in (("f", FRONT_LEG), ("h", HIND_LEG)):
+            v = (0 if pose == "A" else 1) if s < 0 else (1 if pose == "A" else 0)
+            p, w, h = leg_points(pts, s * 0.14, v, leg == "f")
+            e.tube(p, w, h, samples=2)
+            d = norm(sub(p[-1], p[-2]))
+            hooves.append((add(p[-1], mul(d, 0.03)), d))
+    he = m.system_element(f"el_reindeer_hooves_{pose.lower()}", f"Reindeer hooves, pose {pose}", "hoof")
+    for c, d in hooves:
+        he.ellipsoid(c, d, 0.05, 0.04, 0.042)
+    return e, he
+
+
+EL_BODY = {pose: body_element(pose) for pose in ("A", "B")}
+
+EL_FACE = {}
+for kind in ("reindeer", "rudolph"):
+    e = m.system_element(f"el_{kind}_face", "Eyes and nose" if kind == "reindeer" else "Rudolph's eyes", "black")
+    for s in (-1, 1):
+        e.ellipsoid((-0.47, s * 0.09, 0.77), (0, s, 0), 0.022, 0.022, 0.022)
+    if kind == "reindeer":
+        e.ellipsoid((-0.825, 0.0, 0.605), (1, 0, 0), 0.03, 0.032, 0.028)
+    EL_FACE[kind] = e
+EL_RED_NOSE = m.system_element("el_red_nose", "Red nose", "rudolph_red",
+                               description="The red nose that guides the sleigh")
+EL_RED_NOSE.ellipsoid((-0.84, 0.0, 0.60), (1, 0, 0), 0.055, 0.055, 0.055)
+
+EL_EARS = m.system_element("el_reindeer_ears", "Reindeer ears", "fur_dark")
+EL_ANTLERS = m.system_element("el_reindeer_antlers", "Reindeer antlers", "antler",
+                              description="Two beams with two tines each")
+for s in (-1, 1):
+    EL_EARS.ellipsoid((-0.29, s * 0.15, 0.83), (0, s, 0.35), 0.085, 0.05, 0.022, up=(1, 0, 0))
+    root = (-0.33, s * 0.06, 0.84)
+    beam = [add(root, (dx, s * dy, dz)) for dx, dy, dz in ANTLER]
+    EL_ANTLERS.tube(beam, [0.85 * c for c in ANTLER_C], [0.85 * c for c in ANTLER_C], round_ends=(False, True))
+    for i0, offs, chords in TINES:
+        path = [add(beam[i0], (dx, s * dy, dz)) for dx, dy, dz in offs]
+        EL_ANTLERS.tube(path, [0.85 * c for c in chords], [0.85 * c for c in chords], round_ends=(False, True))
+
+EL_TAIL = m.system_element("el_reindeer_tail", "Reindeer tail", "white")
+EL_TAIL.ellipsoid((1.60, 0.0, 0.17), (0.6, 0, 0.8), 0.09, 0.06, 0.05)
+
+COLLAR = ((-0.06, 0.0, 0.42), (0.01, 0.0, 0.34))
+EL_HARNESS = m.system_element("el_reindeer_harness", "Collar and belly band", "santa_red")
+EL_HARNESS.tube(list(COLLAR), [0.26, 0.27], [0.33, 0.34])
+EL_HARNESS.tube([(0.46, 0.0, 0.0), (0.56, 0.0, 0.0)], [0.495, 0.495], [0.625, 0.625])
+t = norm(sub(COLLAR[1], COLLAR[0]))
+front = (t[2], 0.0, -t[0])                              # perpendicular, pointing forward and down
+EL_BELL = m.system_element("el_reindeer_bell", "Sleigh bell", "gold")
+EL_BELL.ellipsoid(add(lerp(COLLAR[0], COLLAR[1], 0.5), mul(norm(front), 0.19)), (0, 0, 1), 0.04, 0.04, 0.04)
+
+
 def reindeer(name, origin, variant, inner_sides):
     key = name.lower()
-    T = f"{key}_torso"
-    is_rudolph = name == "Rudolph"
-    m.fuselage_stations(T, f"{name} body", TORSO, "prof_body", "fur", origin=origin,
-                        description=f"Reindeer {name}: torso; all parts of {name} use it as parent")
-    # head and neck
-    m.tube(f"{key}_head", f"{name} head and neck", [(x, 0.0, z) for x, z, _, _ in HEAD],
-           [w for _, _, w, _ in HEAD], [h for _, _, _, h in HEAD], "fur", parent=T)
-    # nose, eyes, ears
-    if is_rudolph:
-        m.ellipsoid(f"{key}_nose", "Rudolph's red nose", (-0.84, 0.0, 0.60), (1, 0, 0), 0.055, 0.055, 0.055,
-                    "rudolph_red", parent=T, description="The red nose that guides the sleigh")
-    else:
-        m.ellipsoid(f"{key}_nose", f"{name} nose", (-0.825, 0.0, 0.605), (1, 0, 0), 0.03, 0.032, 0.028,
-                    "black", parent=T)
-    for side, s in (("l", -1), ("r", 1)):
-        m.ellipsoid(f"{key}_eye_{side}", "Eye", (-0.47, s * 0.09, 0.77), (0, s, 0), 0.022, 0.022, 0.022,
-                    "black", parent=T)
-        m.ellipsoid(f"{key}_ear_{side}", "Ear", (-0.29, s * 0.15, 0.83), (0, s, 0.35), 0.085, 0.05, 0.022,
-                    "fur_dark", parent=T, up=(1, 0, 0))
-        # antlers: beam and two tines, each a wing
-        root = (-0.33, s * 0.06, 0.84)
-        beam = [(dx, s * dy, dz) for dx, dy, dz in ANTLER]
-        m.stick_wing(f"{key}_antler_{side}", "Antler beam", root, beam, ANTLER_C, "af_antler", "antler",
-                     parent=T)
-        for k, (i0, offs, chords) in enumerate(TINES):
-            start = beam[i0]
-            path = [add(start, (dx, s * dy, dz)) for dx, dy, dz in offs]
-            m.stick_wing(f"{key}_antler_{side}_tine{k + 1}", "Antler tine", root, path, chords, "af_antler",
-                         "antler", parent=T, span_dir=norm(sub(path[-1], path[0])))
-        # legs and hooves
-        for leg, pts in (("f", FRONT_LEG), ("h", HIND_LEG)):
-            v = variant if s < 0 else 1 - variant
-            p, w, h = leg_points(pts, s * 0.14, v, leg == "f")
-            m.tube(f"{key}_leg_{leg}{side}", f"{'Front' if leg == 'f' else 'Hind'} leg", p, w, h, "fur", parent=T,
-                   samples=2)
-            tip = p[-1]
-            d = norm(sub(p[-1], p[-2]))
-            m.ellipsoid(f"{key}_hoof_{leg}{side}", "Hoof", add(tip, mul(d, 0.03)), d, 0.05, 0.04, 0.042,
-                        "hoof", parent=T)
-    m.ellipsoid(f"{key}_tail", f"{name} tail", (1.60, 0.0, 0.17), (0.6, 0, 0.8), 0.09, 0.06, 0.05, "white",
-                parent=T)
-    # harness: collar with bell, belly band, traces to the gangline
-    c0, c1 = (-0.06, 0.0, 0.42), (0.01, 0.0, 0.34)
-    m.tube(f"{key}_collar", f"{name} collar", [c0, c1], [0.26, 0.27], [0.33, 0.34], "santa_red", parent=T)
-    t = norm(sub(c1, c0))
-    front = (-t[2], 0.0, t[0]) if -t[2] < 0 else (t[2], 0.0, -t[0])     # points forward/down
-    bell = add(lerp(c0, c1, 0.5), mul(norm(front), 0.19))
-    m.ellipsoid(f"{key}_bell", "Bell", bell, (0, 0, 1), 0.04, 0.04, 0.04, "gold", parent=T)
-    m.tube(f"{key}_band", f"{name} belly band", [(0.46, 0.0, 0.0), (0.56, 0.0, 0.0)], [0.495, 0.495],
-           [0.625, 0.625], "santa_red", parent=T)
-    jx = origin[0] + JUNCTION_DX
-    junction = gang_point(jx)
+    rudolph = name == "Rudolph"
+    sysm = m.generic_system(key, name, f"Reindeer {name}" + (", leading the team" if rudolph else ""))
+    body, hooves = EL_BODY["A" if variant == 0 else "B"]
+    parts = [("body", "Body", body), ("hooves", "Hooves", hooves),
+             ("face", "Eyes and nose", EL_FACE["rudolph" if rudolph else "reindeer"]),
+             ("ears", "Ears", EL_EARS), ("antlers", "Antlers", EL_ANTLERS), ("tail", "Tail", EL_TAIL),
+             ("harness", "Collar and belly band", EL_HARNESS), ("bell", "Bell", EL_BELL)]
+    if rudolph:
+        parts.append(("nose", "Red nose", EL_RED_NOSE))
+    for suffix, label, el in parts:
+        m.component(sysm, f"{key}_{suffix}", f"{name}: {label}", el, origin)
+    # traces from the belly band to the gangline: individual, so plain fuselages
+    junction = gang_point(origin[0] + JUNCTION_DX)
     for s in inner_sides:
-        start_l = (0.51, s * 0.25, -0.02)
-        end_l = sub(junction, origin)
-        m.tube(f"{key}_trace_{'l' if s < 0 else 'r'}", f"{name} trace", [start_l, end_l], [0.03, 0.03],
-               [0.03, 0.03], "leather", parent=T, description="Trace from the belly band to the gangline")
-    return T
+        start = add(origin, (0.51, s * 0.25, -0.02))
+        m.tube(f"{key}_trace_{'l' if s < 0 else 'r'}", f"{name} trace", [start, junction], [0.03, 0.03],
+               [0.03, 0.03], "leather", parent=SLEIGH, description=f"Trace from {name}'s belly band to the gangline")
 
 
 reins_target = None

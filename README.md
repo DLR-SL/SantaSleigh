@@ -14,7 +14,8 @@ turned into geometry by [TiGL](https://github.com/DLR-SC/tigl).
 
 ## What is in the file
 
-`cpacs/santa_sleigh.xml` is a CPACS 3.5.1 dataset with 225 fuselages and 57 wings:
+`cpacs/santa_sleigh.xml` is a CPACS 3.5.1 dataset (about 1 MB): the sleigh and Santa as 54 fuselages and
+3 wings, and the nine reindeer as generic systems built from 12 shared system elements:
 
 - **The sleigh**: a body with a gilded rail, runners with curled fronts, struts and a seat cushion.
 - **Santa Claus**: coat, belt and buckle, beard, hat with pompom, mittens, boots, and the reins to Rudolph.
@@ -42,10 +43,16 @@ contains no meshes and no external CAD files.
   profiles.
 - **Round parts** (heads, noses, eyes, bells, hooves): ellipsoids, i.e. fuselages whose end
   sections are scaled to zero. Each present is a prism made of two equal rectangle profiles.
-- **Antlers and runner struts**: wings, turned upright as a whole. Every antler tine is a wing of
-  its own, because TiGL does not load branched wings.
-- **Hierarchy**: the sleigh body is the `parentUID` of every sleigh part. Every reindeer torso is
-  the parent of that reindeer's parts. Santa, the runners and the reins use `symmetry="x-z-plane"`.
+- **Runner struts**: small wings, turned upright as a whole.
+- **Reindeer, defined once**: the reindeer geometry is defined only once, as system elements
+  (`vehicles/systemElements/genericElements`): body, hooves, face, ears, antlers, tail, harness, bell and
+  Rudolph's red nose. These elements are made of `multiSegmentShapes` (lofts through sections, like the
+  tubes above) and native `ellipsoids`. Each reindeer is a `genericSystem` whose components reference
+  these elements and place them with a rigid transformation. Only the legs come in two poses, so that
+  the pairs do not gallop in step. This makes the file about four times smaller than modeling every
+  reindeer as its own set of fuselages and wings.
+- **Hierarchy**: the sleigh body is the `parentUID` of every sleigh part, including the traces and
+  reins. Santa, the runners and the reins use `symmetry="x-z-plane"`.
 - **Colors**: CPACS has no appearance data, so the viewer takes the colors from `web/src/parts.json`.
 
 ![Rudolph](images/rudolph.png)
@@ -55,7 +62,7 @@ contains no meshes and no external CAD files.
 | Path | Contents |
 | --- | --- |
 | `cpacs/` | The dataset. `santa_sleigh.xml` is generated; edit the generator, not the file. |
-| `scripts/` | `build_sleigh.py` (the design: dimensions, poses, colors), `cpacs_writer.py` (building blocks: tubes, ellipsoids, boxes, stations, stick wings), `export_models.py` (TiGL check and mesh export), `build_tigl.sh` (build TiGL from source), `screenshot.js` (render views to PNG) |
+| `scripts/` | `build_sleigh.py` (the design: dimensions, poses, colors), `cpacs_writer.py` (building blocks: tubes, ellipsoids, boxes, stations, stick wings, system elements), `export_models.py` (TiGL check and mesh export), `screenshot.js` (render views to PNG) |
 | `web/` | three.js viewer, bundled with Vite |
 | `.github/workflows/` | Validation, geometry export and deployment to GitHub Pages |
 
@@ -63,14 +70,14 @@ contains no meshes and no external CAD files.
 
 ```bash
 python3 scripts/build_sleigh.py          # regenerate cpacs/santa_sleigh.xml (standard library only)
-python scripts/export_models.py          # needs TiGL with Python bindings and pythonocc
+python scripts/export_models.py          # needs TiGL 3.5 (conda install -c dlr-sc -c conda-forge tigl3=3.5.0)
 cd web && npm install && npm run dev     # viewer at http://localhost:5173/SantaSleigh/
 ```
 
-`export_models.py` builds every component, including the mirrored sides. Each one must be a
-single valid solid, otherwise the script fails. It writes the meshes for the viewer and, with
-`--step file.stp`, all solids as STEP (about 90 MB). The workflow validates the dataset against
-the CPACS 3.5.1 schema and runs this script on every push.
+`export_models.py` builds every fuselage, wing and system component, including the mirrored
+sides. If any of them is not valid solid geometry, the script fails. It writes the meshes for the viewer and, with
+`--step file.stp`, all solids as STEP (about 90 MB). On every push, the workflow installs the official TiGL 3.5.0
+release from conda, validates the dataset against the CPACS 3.5.1 schema and runs this script.
 
 You can also open the file in TiGLCreator: `tiglcreator --filename cpacs/santa_sleigh.xml`.
 
