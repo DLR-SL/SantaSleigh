@@ -17,8 +17,8 @@ turned into geometry by [TiGL](https://github.com/DLR-SC/tigl).
 `cpacs/santa_sleigh.xml` is a CPACS 3.5.1 dataset that treats the sleigh as what it is, an
 aircraft:
 
-- **Airframe**: the sleigh body (a fuselage) with a gilded rail, runners with curled fronts, runner
-  struts (three small wings), and the traces, gangline and reins.
+- **Airframe**: the sleigh body (a fuselage) with a gilded rail, runners with curled fronts and runner
+  struts (three small wings).
 - **VIP deck**: one seat module, the *Santa Class seat* (`numberOfSeats` 1). The occupant is included.
 - **Cargo deck**: five presents of four container types (`cargoContainerElements`).
 - **Fuel system**: the sack is a fuel tank vessel, the *present tank*, sealed with a hand-tied rope.
@@ -26,6 +26,8 @@ aircraft:
   Dancer, Prancer and Vixen, Comet and Cupid, Donner and Blitzen, in a flying gallop and climbing
   gently.
 - **Navigation lights**: Rudolph's nose, a system of its own, mounted on Rudolph.
+- **Power transmission**: the traces and the gangline. **Flight controls**: the reins, a direct
+  mechanical link (no fly-by-wire).
 - **Global data**: `designRange` is 40,075 km (once around the world in one night) and the payload
   has exactly one seat.
 
@@ -46,17 +48,24 @@ few primitives. It contains no meshes and no external CAD files.
 - **Defined once, used many times**: Santa, the presents and the reindeer are *elements*: seat and
   cargo container elements (`vehicles/deckElements`) and system elements (`vehicles/systemElements`).
   Each element is built from `multiSegmentShapes` (lofts through sections, like the tubes above),
-  native `ellipsoids` and `cuboids`. Decks, generic systems and their components only reference an
+  native `ellipsoids`, `cuboids` and `cylinders`. Decks, generic systems and their components only reference an
   element and place it. Nine reindeer therefore need three definitions: two gallop poses, so that the
   pairs do not run in step, and Rudolph, who has no black nose.
 - **Runner struts**: small wings, turned upright as a whole.
-- **Hierarchy**: the sleigh body is the `parentUID` of the rail, runners, struts, tank, traces and
-  reins, and it holds the two decks. The runners and reins use `symmetry="x-z-plane"`. Rudolph's nose
-  is placed relative to Rudolph (`parentUID` of a component).
+- **Hierarchy**: the sleigh body is the `parentUID` of the rail, runners, struts, tank, lines and
+  reins, and it holds the two decks. The runners use `symmetry="x-z-plane"`. Rudolph's nose is
+  placed relative to Rudolph (`parentUID` of a component).
 - **Colors**: CPACS has no appearance data. The viewer takes the colors from `web/src/parts.json`,
   one per shape of an element.
 
 ![Rudolph](images/rudolph.png)
+
+## The web viewer
+
+Click any part to see where it lives in CPACS: its uID, the system or deck it belongs to and the
+element it instantiates, with the descriptions from the file. The buttons fly the camera to
+predefined views, the reindeer gallop, and the gift button downloads the dataset. The viewer loads
+one binary file with the TiGL meshes; link previews use `web/public/og.png`.
 
 ## Repository layout
 
@@ -78,7 +87,8 @@ cd web && npm install && npm run dev     # viewer at http://localhost:5173/Santa
 `export_models.py` builds every fuselage, wing, vessel, system and deck component, including the
 mirrored sides. If any of them is not valid solid geometry, the script fails. It writes the meshes for the viewer and, with
 `--step file.stp`, all solids as STEP (about 90 MB). On every push, the workflow installs the official TiGL 3.5.0
-release from conda, validates the dataset against the CPACS 3.5.1 schema and runs this script.
+release from conda, checks that `cpacs/santa_sleigh.xml` matches its generator, validates it
+against the CPACS 3.5.1 schema and runs this script.
 
 To see the complete dataset in TiGLCreator, run the included script. It draws every component in
 its own color; `drawConfiguration()` alone would show only the fuselages and wings, not the decks,

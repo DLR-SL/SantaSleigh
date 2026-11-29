@@ -1,37 +1,57 @@
 {
  "sleigh_body": {
-  "kind": "fuselage",
   "name": "Sleigh body",
-  "color": "sleigh_red"
+  "kind": "fuselage",
+  "where": "fuselages / fuselage",
+  "description": "Body of Santa's sleigh, lofted through rounded rectangles from the front scroll to the rear board",
+  "color": "sleigh_red",
+  "group": "sleigh"
  },
  "sleigh_trim": {
-  "kind": "fuselage",
   "name": "Gold trim",
-  "color": "gold"
+  "kind": "fuselage",
+  "where": "fuselages / fuselage, mirrored (symmetry x-z-plane)",
+  "description": "Gilded rail along the upper edge of the sleigh body",
+  "color": "gold",
+  "group": "sleigh"
  },
  "sleigh_runner": {
-  "kind": "fuselage",
   "name": "Runner",
-  "color": "gold"
+  "kind": "fuselage",
+  "where": "fuselages / fuselage, mirrored (symmetry x-z-plane)",
+  "description": "Runner (skid) with curled front, mirrored to the left side",
+  "color": "gold",
+  "group": "sleigh"
  },
  "sleigh_strut1": {
-  "kind": "wing",
   "name": "Runner strut 1",
-  "color": "gold"
+  "kind": "wing",
+  "where": "wings / wing, mirrored (symmetry x-z-plane)",
+  "description": "Vertical strut between runner and body, a small wing turned upright",
+  "color": "gold",
+  "group": "sleigh"
  },
  "sleigh_strut2": {
-  "kind": "wing",
   "name": "Runner strut 2",
-  "color": "gold"
+  "kind": "wing",
+  "where": "wings / wing, mirrored (symmetry x-z-plane)",
+  "description": "Vertical strut between runner and body, a small wing turned upright",
+  "color": "gold",
+  "group": "sleigh"
  },
  "sleigh_strut3": {
-  "kind": "wing",
   "name": "Runner strut 3",
-  "color": "gold"
+  "kind": "wing",
+  "where": "wings / wing, mirrored (symmetry x-z-plane)",
+  "description": "Vertical strut between runner and body, a small wing turned upright",
+  "color": "gold",
+  "group": "sleigh"
  },
  "seat_santa": {
-  "kind": "seatModule",
   "name": "Seat 1A (window and aisle)",
+  "kind": "seatModule",
+  "where": "deck \"VIP deck\" (VIP) / seatModules / seatModule",
+  "description": null,
   "colors": [
    "velvet",
    "gold",
@@ -54,76 +74,136 @@
    "santa_red",
    "santa_red",
    "santa_red"
-  ]
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_santa_class_seat",
+   "name": "Santa Class seat",
+   "tag": "seatElement",
+   "description": "Single-seat module with cushion. The occupant is included and not removable; payload capacity is covered by the cargo deck."
+  }
  },
  "present_tank_sack": {
-  "kind": "vessel",
   "name": "Sack",
-  "color": "sack"
+  "kind": "vessel",
+  "where": "fuelTanks / fuelTank \"Present tank\" / vessels / vessel",
+  "description": "Burlap tank with presents for every child in the world. Refuelled at the North Pole once a year; consumption about one present per chimney.",
+  "color": "sack",
+  "group": "sleigh"
  },
  "present_tank_seal": {
-  "kind": "vessel",
   "name": "Seal (rope, hand-tied)",
-  "color": "gold"
+  "kind": "vessel",
+  "where": "fuelTanks / fuelTank \"Present tank\" / vessels / vessel",
+  "description": "Burlap tank with presents for every child in the world. Refuelled at the North Pole once a year; consumption about one present per chimney.",
+  "color": "gold",
+  "group": "sleigh"
  },
  "present1": {
-  "kind": "cargoContainer",
   "name": "Present, medium no. 1",
+  "kind": "cargoContainer",
+  "where": "deck \"Cargo deck\" (cargo) / cargoContainers / cargoContainer",
+  "description": null,
   "colors": [
    "gift_green",
    "gold",
    "gold",
    "gold",
    "gold"
-  ]
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_present_medium",
+   "name": "Present, medium",
+   "tag": "cargoContainerElement",
+   "description": "Contents: classified. Origin at the centre of the bottom face."
+  }
  },
  "present2": {
-  "kind": "cargoContainer",
   "name": "Present, large no. 2",
+  "kind": "cargoContainer",
+  "where": "deck \"Cargo deck\" (cargo) / cargoContainers / cargoContainer",
+  "description": null,
   "colors": [
    "gift_blue",
    "white",
    "white",
    "white",
    "white"
-  ]
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_present_large",
+   "name": "Present, large",
+   "tag": "cargoContainerElement",
+   "description": "Contents: classified. Origin at the centre of the bottom face."
+  }
  },
  "present3": {
-  "kind": "cargoContainer",
   "name": "Present, small no. 3",
+  "kind": "cargoContainer",
+  "where": "deck \"Cargo deck\" (cargo) / cargoContainers / cargoContainer",
+  "description": null,
   "colors": [
    "gift_purple",
    "gold",
    "gold",
    "gold",
    "gold"
-  ]
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_present_small",
+   "name": "Present, small",
+   "tag": "cargoContainerElement",
+   "description": "Contents: classified. Origin at the centre of the bottom face."
+  }
  },
  "present4": {
-  "kind": "cargoContainer",
   "name": "Present, golden no. 4",
+  "kind": "cargoContainer",
+  "where": "deck \"Cargo deck\" (cargo) / cargoContainers / cargoContainer",
+  "description": null,
   "colors": [
    "gold",
    "santa_red",
    "santa_red",
    "santa_red",
    "santa_red"
-  ]
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_present_golden",
+   "name": "Present, golden",
+   "tag": "cargoContainerElement",
+   "description": "Contents: classified. Origin at the centre of the bottom face."
+  }
  },
  "present5": {
-  "kind": "cargoContainer",
   "name": "Present, small no. 5",
+  "kind": "cargoContainer",
+  "where": "deck \"Cargo deck\" (cargo) / cargoContainers / cargoContainer",
+  "description": null,
   "colors": [
    "gift_purple",
    "gold",
    "gold",
    "gold",
    "gold"
-  ]
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_present_small",
+   "name": "Present, small",
+   "tag": "cargoContainerElement",
+   "description": "Contents: classified. Origin at the centre of the bottom face."
+  }
  },
  "donner": {
-  "kind": "component",
   "name": "Donner",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -150,16 +230,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "donner_trace_r": {
-  "kind": "fuselage",
-  "name": "Donner trace",
-  "color": "leather"
+  ],
+  "group": "donner",
+  "element": {
+   "uid": "el_reindeer_a",
+   "name": "Reindeer, gallop pose A",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "blitzen": {
-  "kind": "component",
   "name": "Blitzen",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -186,16 +270,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "blitzen_trace_l": {
-  "kind": "fuselage",
-  "name": "Blitzen trace",
-  "color": "leather"
+  ],
+  "group": "blitzen",
+  "element": {
+   "uid": "el_reindeer_b",
+   "name": "Reindeer, gallop pose B",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "comet": {
-  "kind": "component",
   "name": "Comet",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -222,16 +310,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "comet_trace_r": {
-  "kind": "fuselage",
-  "name": "Comet trace",
-  "color": "leather"
+  ],
+  "group": "comet",
+  "element": {
+   "uid": "el_reindeer_b",
+   "name": "Reindeer, gallop pose B",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "cupid": {
-  "kind": "component",
   "name": "Cupid",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -258,16 +350,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "cupid_trace_l": {
-  "kind": "fuselage",
-  "name": "Cupid trace",
-  "color": "leather"
+  ],
+  "group": "cupid",
+  "element": {
+   "uid": "el_reindeer_a",
+   "name": "Reindeer, gallop pose A",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "prancer": {
-  "kind": "component",
   "name": "Prancer",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -294,16 +390,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "prancer_trace_r": {
-  "kind": "fuselage",
-  "name": "Prancer trace",
-  "color": "leather"
+  ],
+  "group": "prancer",
+  "element": {
+   "uid": "el_reindeer_a",
+   "name": "Reindeer, gallop pose A",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "vixen": {
-  "kind": "component",
   "name": "Vixen",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -330,16 +430,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "vixen_trace_l": {
-  "kind": "fuselage",
-  "name": "Vixen trace",
-  "color": "leather"
+  ],
+  "group": "vixen",
+  "element": {
+   "uid": "el_reindeer_b",
+   "name": "Reindeer, gallop pose B",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "dasher": {
-  "kind": "component",
   "name": "Dasher",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -366,16 +470,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "dasher_trace_r": {
-  "kind": "fuselage",
-  "name": "Dasher trace",
-  "color": "leather"
+  ],
+  "group": "dasher",
+  "element": {
+   "uid": "el_reindeer_b",
+   "name": "Reindeer, gallop pose B",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "dancer": {
-  "kind": "component",
   "name": "Dancer",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Nine reindeer, 9 RP in total. Thrust is transmitted to the sleigh through the traces and the gangline.",
   "colors": [
    "black",
    "black",
@@ -402,16 +510,20 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
- },
- "dancer_trace_l": {
-  "kind": "fuselage",
-  "name": "Dancer trace",
-  "color": "leather"
+  ],
+  "group": "dancer",
+  "element": {
+   "uid": "el_reindeer_a",
+   "name": "Reindeer, gallop pose A",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "rudolph": {
-  "kind": "component",
   "name": "Rudolph",
+  "kind": "component",
+  "where": "genericSystem \"Propulsion system\" / components / component",
+  "description": "Lead reindeer",
   "colors": [
    "black",
    "black",
@@ -437,38 +549,73 @@
    "antler",
    "santa_red",
    "santa_red"
-  ]
+  ],
+  "group": "rudolph",
+  "element": {
+   "uid": "el_reindeer_rudolph",
+   "name": "Reindeer, lead edition",
+   "tag": "genericElement",
+   "description": "Reindeer in flying gallop, harness included. Rated power: 1 RP (reindeer power). Fuel: carrots, lichen and Christmas spirit."
+  }
  },
  "rudolph_nose": {
-  "kind": "component",
   "name": "Rudolph's nose",
+  "kind": "component",
+  "where": "genericSystem \"Navigation lights\" / components / component (parentUID rudolph)",
+  "description": "Required for operations in fog, see the 1939 certification basis.",
   "colors": [
    "rudolph_red"
-  ]
+  ],
+  "group": "rudolph",
+  "element": {
+   "uid": "el_nav_light_red",
+   "name": "Navigation light, red",
+   "tag": "genericElement",
+   "description": "Forward-facing red light. Visibility: foggy Christmas Eve."
+  }
  },
- "rudolph_trace_l": {
-  "kind": "fuselage",
-  "name": "Rudolph trace",
-  "color": "leather"
- },
- "rudolph_trace_r": {
-  "kind": "fuselage",
-  "name": "Rudolph trace",
-  "color": "leather"
- },
- "gangline": {
-  "kind": "fuselage",
-  "name": "Gangline",
-  "color": "leather"
- },
- "gangline_hitch": {
-  "kind": "fuselage",
-  "name": "Hitch ring",
-  "color": "gold"
+ "traces_and_gangline": {
+  "name": "Traces and gangline",
+  "kind": "component",
+  "where": "genericSystem \"Power transmission\" / components / component (parentUID sleigh_body)",
+  "description": "Transmits 9 RP from the reindeer to the sleigh. Maintenance: waxed once a year.",
+  "colors": [
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "leather",
+   "gold"
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_power_transmission",
+   "name": "Traces and gangline",
+   "tag": "genericElement",
+   "description": "Leather lines between the belly bands and the gangline, the gangline itself and the hitch ring at the sleigh."
+  }
  },
  "reins": {
-  "kind": "fuselage",
   "name": "Reins",
-  "color": "leather"
+  "kind": "component",
+  "where": "genericSystem \"Flight controls\" / components / component (parentUID sleigh_body)",
+  "description": "Direct mechanical link from the pilot to the lead reindeer. No fly-by-wire, no autopilot; Rudolph knows the way anyway.",
+  "colors": [
+   "leather",
+   "leather"
+  ],
+  "group": "sleigh",
+  "element": {
+   "uid": "el_reins",
+   "name": "Reins",
+   "tag": "genericElement",
+   "description": "Two leather reins from Santa's mittens to Rudolph's bridle."
+  }
  }
 }

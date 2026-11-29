@@ -23,27 +23,16 @@ var PARTS = [
     ["present4", [217, 169, 58]],   // Present, golden no. 4
     ["present5", [106, 60, 158]],   // Present, small no. 5
     ["donner", [139, 90, 50]],   // Donner
-    ["donner_trace_r", [90, 52, 26]],   // Donner trace
     ["blitzen", [139, 90, 50]],   // Blitzen
-    ["blitzen_trace_l", [90, 52, 26]],   // Blitzen trace
     ["comet", [139, 90, 50]],   // Comet
-    ["comet_trace_r", [90, 52, 26]],   // Comet trace
     ["cupid", [139, 90, 50]],   // Cupid
-    ["cupid_trace_l", [90, 52, 26]],   // Cupid trace
     ["prancer", [139, 90, 50]],   // Prancer
-    ["prancer_trace_r", [90, 52, 26]],   // Prancer trace
     ["vixen", [139, 90, 50]],   // Vixen
-    ["vixen_trace_l", [90, 52, 26]],   // Vixen trace
     ["dasher", [139, 90, 50]],   // Dasher
-    ["dasher_trace_r", [90, 52, 26]],   // Dasher trace
     ["dancer", [139, 90, 50]],   // Dancer
-    ["dancer_trace_l", [90, 52, 26]],   // Dancer trace
     ["rudolph", [139, 90, 50]],   // Rudolph
     ["rudolph_nose", [230, 0, 0]],   // Rudolph's nose
-    ["rudolph_trace_l", [90, 52, 26]],   // Rudolph trace
-    ["rudolph_trace_r", [90, 52, 26]],   // Rudolph trace
-    ["gangline", [90, 52, 26]],   // Gangline
-    ["gangline_hitch", [217, 169, 58]],   // Hitch ring
+    ["traces_and_gangline", [90, 52, 26]],   // Traces and gangline
     ["reins", [90, 52, 26]],   // Reins
 ];
 

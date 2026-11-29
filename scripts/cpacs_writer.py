@@ -74,7 +74,10 @@ def euler_xyz(m):
     else:                                     # gimbal lock: put everything in a
         c = 0.0
         a = math.atan2(m[2][1], m[1][1])
-    return tuple(math.degrees(x) for x in (a, b, c))
+    def norm_angle(x):          # (-180, 180], so that +-180 does not depend on rounding
+        d = math.degrees(x)
+        return 180.0 if d <= -180.0 + 1e-7 else d
+    return tuple(norm_angle(x) for x in (a, b, c))
 
 
 def rot_matrix(angles):
@@ -223,10 +226,11 @@ class GeometryElement:
     element in the order cuboids, ..., ellipsoids, ..., multiSegmentShapes, so
     `colors` lists them in that order (one per solid of the built element)."""
 
-    ORDER = ("cuboids", "ellipsoids", "multiSegmentShapes")
+    ORDER = ("cuboids", "cylinders", "ellipsoids", "multiSegmentShapes")
 
     def __init__(self, model, tag, uid, name, color, description=None, mass=None, extra=None):
         self.model, self.uid, self.color = model, model.uid(uid), color
+        self.name, self.description = name, description
         self.el = ET.Element(tag, uID=self.uid)
         sub_el(self.el, "name", name)
         if description:
@@ -273,6 +277,18 @@ class GeometryElement:
         if abs(c - a) > 1e-12:
             sub_el(e, "radiusZ", fmt(c))
         transformation(e, rotation=oriented(axis, up), translation=center)
+
+    def cylinder(self, start, end, radius, color=None):
+        """Native cylinder from `start` to `end` (the CPACS cylinder stands on its local z-axis)."""
+        d = sub(end, start)
+        n, u, v = frame(d)
+        m = columns(u, v, n)                     # local z -> axis
+        ang = euler_xyz(m)
+        check_euler(m, ang)
+        e = sub_el(self._group("cylinders", color), "cylinder")
+        sub_el(e, "radius", fmt(radius))
+        sub_el(e, "height", fmt(math.sqrt(dot(d, d))))
+        transformation(e, rotation=ang, translation=start)
 
     def cuboid(self, center, size, color=None):
         """Native cuboid with its centre at `center` (the CPACS cuboid starts at its local origin)."""
@@ -388,7 +404,10 @@ class Model:
             sub_el(c, "description", description)
         if parent:
             sub_el(c, "parentUID", parent)
-        self.components.append((uid, tag, name, color))
+        where = {"fuselage": "fuselages / fuselage", "wing": "wings / wing"}[tag]
+        if symmetry:
+            where += ", mirrored (symmetry " + symmetry + ")"
+        self.components.append((uid, tag, name, color, {"where": where, "description": description}))
         return c
 
     def _segments(self, comp, uid, element_uids):
@@ -554,7 +573,9 @@ class Model:
             sub_el(c, "description", description)
         sub_el(c, "deckElementUID", element.uid)
         transformation(c, rotation=rotation, translation=translation)
-        self.components.append((uid, tag, name, element.colors))
+        self.components.append((uid, tag, name, element.colors, {
+            "where": f'deck "{deck.findtext("name")}" ({deck.findtext("deckType")}) / {container} / {tag}',
+            "description": description, "element": element}))
         return c
 
     def fuel_tank(self, uid, name, vessels, parent=None, description=None):
@@ -573,7 +594,8 @@ class Model:
             transformation(v)
             euids = write_sections(self, v, vuid, sections, profile)
             write_segments(self, v, vuid, euids)
-            self.components.append((vuid, "vessel", vname, color))
+            self.components.append((vuid, "vessel", vname, color, {
+                "where": f'fuelTanks / fuelTank "{name}" / vessels / vessel', "description": description}))
         self.fuel_tanks.append(t)
         return t
 
@@ -596,7 +618,10 @@ class Model:
         if parent:
             sub_el(c, "parentUID", parent)
         transformation(c, rotation=rotation, translation=translation)
-        self.components.append((uid, "component", name, element.colors))
+        self.components.append((uid, "component", name, element.colors, {
+            "where": f'genericSystem "{system.findtext("name")}" / components / component'
+                     + (f" (parentUID {parent})" if parent else ""),
+            "description": description or system.findtext("description"), "element": element}))
         return c
 
     # ----------------------------------------------------------- output

@@ -175,7 +175,7 @@ PRESENT_TYPES = {  # key: (name, size, box colour, ribbon colour)
 present_el = {}
 for key, (name, (lx, ly, lz), col, rib) in PRESENT_TYPES.items():
     e = m.cargo_container_element(f"el_present_{key}", name, col,
-                                  description="Origin at the centre of the bottom face. Contents: classified.")
+                                  description="Contents: classified. Origin at the centre of the bottom face.")
     e.cuboid((0.0, 0.0, lz / 2), (lx, ly, lz), color=col)
     e.cuboid((0.0, 0.0, lz / 2), (lx + 0.012, 0.05, lz + 0.012), color=rib)
     e.cuboid((0.0, 0.0, lz / 2), (0.05, ly + 0.012, lz + 0.012), color=rib)
@@ -333,14 +333,13 @@ def reindeer(name, origin, variant, inner_sides):
                 description="Lead reindeer" if rudolph else None)
     if rudolph:
         m.component(nav_lights, "rudolph_nose", "Rudolph's nose", EL_NAV_LIGHT, RUDOLPH_NOSE, parent=key)
-    # traces from the belly band to the gangline: individual, so plain fuselages
+    # traces from the belly band to the gangline (collected, see the power transmission below)
     junction = gang_point(origin[0] + JUNCTION_DX)
     for s_ in inner_sides:
-        start = add(origin, (0.51, s_ * 0.25, -0.02))
-        m.tube(f"{key}_trace_{'l' if s_ < 0 else 'r'}", f"{name} trace", [start, junction], [0.03, 0.03],
-               [0.03, 0.03], "leather", parent=SLEIGH, description=f"Trace from {name}'s belly band to the gangline")
+        TRACES.append((f"{name}, {'left' if s_ < 0 else 'right'}", add(origin, (0.51, s_ * 0.25, -0.02)), junction))
 
 
+TRACES = []
 reins_target = None
 for i, pair in enumerate(TEAM):
     for name, y, variant in pair:
@@ -350,11 +349,28 @@ for i, pair in enumerate(TEAM):
         if name == "Rudolph":
             reins_target = add(origin, (-0.58, 0.11, 0.66))
 
-m.tube("gangline", "Gangline", [HITCH, GANG_END], [0.04, 0.04], [0.04, 0.04], "leather", parent=SLEIGH,
-       description="Main line from the sleigh to Rudolph; all traces end on it")
-m.ellipsoid("gangline_hitch", "Hitch ring", HITCH, (1, 0, 0), 0.06, 0.06, 0.06, "gold", parent=SLEIGH)
-m.tube("reins", "Reins", [add(HAND, (-0.06, -0.02, 0.0)), reins_target], [0.022, 0.022], [0.022, 0.022],
-       "leather", parent=SLEIGH, symmetry="x-z-plane", description="Reins from Santa's hands to Rudolph")
+# The lines are cylinders in two more systems: traces and gangline transmit the thrust,
+# the reins are the flight controls (direct mechanical link, no fly-by-wire).
+power = m.system_element("el_power_transmission", "Traces and gangline", "leather",
+                         description="Leather lines between the belly bands and the gangline, the gangline itself "
+                                     "and the hitch ring at the sleigh.")
+for label, start, end in TRACES:
+    power.cylinder(start, end, 0.015)
+power.cylinder(HITCH, GANG_END, 0.02)
+power.ellipsoid(HITCH, (1, 0, 0), 0.06, 0.06, 0.06, color="gold")
+m.component(m.generic_system("power_transmission", "Power transmission",
+                             "Transmits 9 RP from the reindeer to the sleigh. Maintenance: waxed once a year."),
+            "traces_and_gangline", "Traces and gangline", power, (0.0, 0.0, 0.0), parent=SLEIGH)
+
+reins = m.system_element("el_reins", "Reins", "leather",
+                         description="Two leather reins from Santa's mittens to Rudolph's bridle.")
+for s_ in (1, -1):
+    reins.cylinder((HAND[0] - 0.06, s_ * (HAND[1] - 0.02), HAND[2]), (reins_target[0], s_ * reins_target[1], reins_target[2]),
+                   0.011)
+m.component(m.generic_system("flight_controls", "Flight controls",
+                             "Direct mechanical link from the pilot to the lead reindeer. No fly-by-wire, "
+                             "no autopilot; Rudolph knows the way anyway."),
+            "reins", "Reins", reins, (0.0, 0.0, 0.0), parent=SLEIGH)
 
 # ======================================================================= header, global data
 header = ET.Element("header")
@@ -386,8 +402,17 @@ print(f"wrote {os.path.abspath(out)}: {len(m.fuselages)} fuselages, {len(m.wings
 
 # colour key of every component for the viewer (not part of CPACS: CPACS has no appearance data)
 import json  # noqa: E402
-parts = {uid: {"kind": kind, "name": name, ("colors" if isinstance(color, list) else "color"): color}
-         for uid, kind, name, color in m.components}
+# plus what the viewer shows when a part is clicked, and the group it moves with
+# (each reindeer bobs on its own; Rudolph's nose moves with Rudolph)
+parts = {}
+for uid, kind, name, color, info in m.components:
+    el = info.get("element")
+    parts[uid] = {"name": name, "kind": kind, "where": info["where"],
+                  "description": info.get("description"),
+                  ("colors" if isinstance(color, list) else "color"): color,
+                  "group": "rudolph" if uid == "rudolph_nose" else (uid if el in EL_REINDEER.values() else "sleigh")}
+    if el:
+        parts[uid]["element"] = {"uid": el.uid, "name": el.name, "tag": el.el.tag, "description": el.description}
 with open(os.path.join(HERE, "..", "web", "src", "parts.json"), "w") as fh:
     json.dump(parts, fh, indent=1)
 
@@ -397,7 +422,7 @@ RGB = {"sleigh_red": (165, 15, 38), "gold": (217, 169, 58), "santa_red": (207, 3
        "gift_green": (29, 122, 59), "gift_blue": (34, 82, 163), "gift_purple": (106, 60, 158), "fur": (139, 90, 50),
        "leather": (90, 52, 26), "rudolph_red": (230, 0, 0)}
 uid_colors = []
-for uid, kind, name, color in m.components:
+for uid, kind, name, color, _ in m.components:
     key = color if isinstance(color, str) else next(
         e.color for e in m.system_elements + sum(m.deck_elements.values(), []) if e.colors == color)
     uid_colors.append(f'    ["{uid}", {list(RGB.get(key, (200, 200, 200)))}],   // {name}')

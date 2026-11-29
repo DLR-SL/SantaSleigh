@@ -44,6 +44,15 @@ jobs:
               - conda-forge
           cache-environment: true
 
+      # The dataset is generated: regenerate it and fail if the committed file
+      # (or the viewer and TiGLCreator data written with it) differs.
+      - name: Check that the dataset matches its generator
+        shell: bash -el {0}
+        run: |
+          python scripts/build_sleigh.py
+          git diff --exit-code --stat -- cpacs web/src/parts.json scripts/tiglcreator_view.js \
+            || { echo "::error::cpacs/santa_sleigh.xml is out of date: run scripts/build_sleigh.py and commit"; exit 1; }
+
       # Validates the dataset against the CPACS 3.5.1 schema, then builds every
       # component with TiGL (fails if a solid is invalid) and writes the meshes.
       - name: Validate and export

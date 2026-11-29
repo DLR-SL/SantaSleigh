@@ -65,7 +65,7 @@ scene.add(snow);
 scene.add(new THREE.HemisphereLight(0x9bb4ff, 0x2a2440, 1.1));
 const moonLight = new THREE.DirectionalLight(0xdfe8ff, 2.2);
 moonLight.position.set(-14, 22, 16); moonLight.castShadow = true;
-moonLight.shadow.mapSize.set(4096, 4096);
+moonLight.shadow.mapSize.set(2048, 2048);
 Object.assign(moonLight.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 80 });
 moonLight.target.position.set(-6, 0, 0);
 scene.add(moonLight, moonLight.target);
@@ -124,7 +124,7 @@ for (const [k, label] of Object.entries(LABELS)) {
   const b = document.createElement('button'); b.textContent = label; b.onclick = () => setView(k, true);
   document.getElementById('views').appendChild(b);
 }
-if (params.has('clean')) { document.getElementById('views').remove(); document.getElementById('download').remove(); }
+if (params.has('clean')) for (const id of ['views', 'hint', 'download', 'info']) document.getElementById(id).remove();
 
 const mats = {};
 function material(key) {
@@ -136,37 +136,149 @@ function material(key) {
   return mats[key];
 }
 
-const index = await (await fetch(MODELS + 'index.json')).json();
-let done = 0;
-await Promise.all(index.map(async (e) => {
-  const buf = await (await fetch(MODELS + e.file)).arrayBuffer();
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, 0, 3 * e.verts), 3));
-  g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, 12 * e.verts, 3 * e.tris), 1));
-  g.computeVertexNormals();
+// ---------------------------------------------------------------- geometry
+// models.bin holds one block per solid (float32 vertices, uint32 triangles), index.json the offsets.
+// Solids are merged per animation group (each reindeer, the sleigh) and colour: few draw calls.
+async function fetchWithProgress(url, label) {
+  const res = await fetch(url);
+  const total = +res.headers.get('Content-Length') || 0;
+  if (!res.body || !total) return res.arrayBuffer();
+  const reader = res.body.getReader(), chunks = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length;
+    label.textContent = `loading geometry … ${Math.round(100 * got / total)} %`;
+  }
+  const out = new Uint8Array(got); let o = 0;
+  for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out.buffer;
+}
+const loadLabel = document.getElementById('load');
+const [index, buf] = await Promise.all([
+  fetch(MODELS + 'index.json').then(r => r.json()),
+  fetchWithProgress(MODELS + 'models.bin', loadLabel),
+]);
+
+const batches = new Map();          // "group|color" -> {group, color, blocks: []}
+for (const e of index) {
   const info = parts[e.uid] || {};
-  const mesh = new THREE.Mesh(g, material(info.colors ? info.colors[e.part] : info.color));
+  const color = info.colors ? info.colors[e.part] : info.color;
+  const group = info.group || 'sleigh';
+  const key = group + '|' + color;
+  if (!batches.has(key)) batches.set(key, { group, color, blocks: [] });
+  batches.get(key).blocks.push(e);
+}
+const groups = {};                  // animation group -> THREE.Group
+const pickRanges = new Map();       // mesh -> [{start, count, uid}]
+const partRanges = {};              // uid -> [{mesh, start, count}]
+for (const { group, color, blocks } of batches.values()) {
+  const nv = blocks.reduce((n, e) => n + e.verts, 0), nt = blocks.reduce((n, e) => n + e.tris, 0);
+  const pos = new Float32Array(3 * nv), idx = new Uint32Array(3 * nt);
+  const ranges = []; let v0 = 0, t0 = 0;
+  for (const e of blocks) {
+    pos.set(new Float32Array(buf, e.offset, 3 * e.verts), 3 * v0);
+    const tri = new Uint32Array(buf, e.offset + 12 * e.verts, 3 * e.tris);
+    for (let i = 0; i < tri.length; i++) idx[3 * t0 + i] = tri[i] + v0;
+    const last = ranges[ranges.length - 1];
+    if (last && last.uid === e.uid) last.count += 3 * e.tris;
+    else ranges.push({ start: 3 * t0, count: 3 * e.tris, uid: e.uid });
+    v0 += e.verts; t0 += e.tris;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, material(color));
   mesh.castShadow = mesh.receiveShadow = true;
-  mesh.name = e.uid;
-  model.add(mesh);
-  document.getElementById('load').textContent = `loading geometry … ${++done}/${index.length}`;
-}));
-document.getElementById('load').remove();
+  if (!groups[group]) { groups[group] = new THREE.Group(); groups[group].name = group; model.add(groups[group]); }
+  groups[group].add(mesh);
+  pickRanges.set(mesh, ranges);
+  for (const r of ranges) (partRanges[r.uid] ||= []).push({ mesh, start: r.start, count: r.count });
+}
+loadLabel.remove();
 
 // Rudolph's nose glows
-const nose = model.getObjectByName('rudolph_nose');
-if (nose) {
-  nose.geometry.computeBoundingSphere();
+if (partRanges.rudolph_nose) {
+  const { mesh } = partRanges.rudolph_nose[0];
+  mesh.geometry.computeBoundingSphere();
   const glow = new THREE.PointLight(0xff2a10, 0.6, 0.6);
-  glow.position.copy(nose.geometry.boundingSphere.center);
-  model.add(glow);
+  glow.position.copy(mesh.geometry.boundingSphere.center);
+  mesh.parent.add(glow);
 }
+
+// galloping: every reindeer bobs up and down, the pairs out of step
+model.updateMatrixWorld(true);
+const bobbers = Object.values(groups).filter(g => g.name !== 'sleigh').map(g => {
+  const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3());
+  // model space is CPACS (x aft, y right, z up) inside the rotated model group
+  const local = model.worldToLocal(c.clone());
+  return { g, phase: 1.3 * local.x + (local.y > 0.1 ? Math.PI * 0.6 : 0) };
+});
+const bob = !params.has('clean');
+
+// ---------------------------------------------------------------- click a part
+const card = document.getElementById('card');
+let highlight = [];
+const hlMat = new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.45, depthWrite: false,
+                                            polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+function clearSelection() {
+  for (const h of highlight) h.parent.remove(h);
+  highlight = [];
+  card.hidden = true;
+}
+function select(uid) {
+  clearSelection();
+  for (const { mesh, start, count } of partRanges[uid] || []) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', mesh.geometry.getAttribute('position'));
+    g.setIndex(mesh.geometry.getIndex());
+    g.setDrawRange(start, count);
+    const h = new THREE.Mesh(g, hlMat);
+    mesh.parent.add(h); highlight.push(h);
+  }
+  const p = parts[uid] || {};
+  const row = (label, text, cls) => {
+    if (!text) return;
+    const d = document.createElement('div'); if (cls) d.className = cls;
+    if (label) { const b = document.createElement('b'); b.textContent = label + ' '; d.appendChild(b); }
+    d.appendChild(document.createTextNode(text)); card.appendChild(d);
+  };
+  card.replaceChildren();
+  const close = document.createElement('button'); close.textContent = '×'; close.className = 'close';
+  close.onclick = clearSelection; card.appendChild(close);
+  row(null, p.name || uid, 'title');
+  row('CPACS', p.where);
+  row('uID', uid, 'mono');
+  if (p.element) row(p.element.tag, `${p.element.name} (${p.element.uid})`);
+  row(null, p.description, 'desc');
+  if (p.element) row(null, p.element.description, 'desc');
+  card.hidden = false;
+}
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  ptr.set(2 * e.clientX / innerWidth - 1, -2 * e.clientY / innerHeight + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects([...pickRanges.keys()], false)[0];
+  if (!hit) return clearSelection();
+  const i = 3 * hit.faceIndex;
+  const r = pickRanges.get(hit.object).find(r => i >= r.start && i < r.start + r.count);
+  if (r) select(r.uid);
+});
+if (params.has('select')) select(params.get('select'));
 window.ready = true;
 
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.25);   // keep flights smooth after a stall
   fly(dt);
+  if (bob) {
+    const t = clock.elapsedTime;
+    for (const { g, phase } of bobbers) g.position.z = 0.035 * Math.sin(2 * Math.PI * 1.6 * t + phase);
+  }
   const p = snowGeo.attributes.position;
   for (let i = 0; i < snowN; i++) {
     let y = p.getY(i) - dt * 0.8; if (y < 0) y += 20;

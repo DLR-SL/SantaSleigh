@@ -6,8 +6,9 @@ triangle meshes for the web viewer.
 Checks per fuselage and wing (and its mirrored side) and per system
 component: the geometry builds, is valid (BRepCheck), consists of solids (one
 for fuselages and wings) and has a positive volume. Exits with 1
-if any check fails. Meshes: one little-endian .bin per component (float32
-vertices, then uint32 triangle indices) plus index.json.
+if any check fails. Meshes: models.bin with one block per solid (little-endian
+float32 vertices, then uint32 triangle indices) and index.json with the
+offsets.
 """
 import argparse
 import json
@@ -109,6 +110,7 @@ def main():
     problems, shapes, index, total_vol = [], [], [], 0.0
     if args.mesh:
         os.makedirs(args.mesh, exist_ok=True)
+        blob = open(os.path.join(args.mesh, "models.bin"), "wb")
     gmin, gmax = [1e9] * 3, [-1e9] * 3
     for kind, c, uid in comps:
         try:
@@ -141,11 +143,10 @@ def main():
                 parts = list_solids(shape) if kind == "component" else [shape]
                 for k, part in enumerate(parts):
                     v, t = mesh(part, args.deflection)
-                    fn = f"{uid}{suffix}" + (f"_{k}" if kind == "component" else "") + ".bin"
-                    with open(os.path.join(args.mesh, fn), "wb") as fh:
-                        fh.write(struct.pack(f"<{3 * len(v)}f", *[x for p in v for x in p]))
-                        fh.write(struct.pack(f"<{3 * len(t)}I", *[i for tr in t for i in tr]))
-                    index.append({"uid": uid, "part": k, "file": fn, "verts": len(v), "tris": len(t)})
+                    index.append({"uid": uid, "part": k if kind == "component" else 0, "mirrored": bool(suffix),
+                                  "offset": blob.tell(), "verts": len(v), "tris": len(t)})
+                    blob.write(struct.pack(f"<{3 * len(v)}f", *[x for p in v for x in p]))
+                    blob.write(struct.pack(f"<{3 * len(t)}I", *[i for tr in t for i in tr]))
     print(f"components: {len(comps)} ({sum(k == 'fuselage' for k, _, _ in comps)} fuselages, "
           f"{sum(k == 'wing' for k, _, _ in comps)} wings, {sum(k == 'component' for k, _, _ in comps)} system/deck components, "
           f"{sum(k == 'vessel' for k, _, _ in comps)} vessels), "
@@ -153,6 +154,7 @@ def main():
     print(f"bounding box: x {gmin[0]:.2f} .. {gmax[0]:.2f}, y {gmin[1]:.2f} .. {gmax[1]:.2f}, "
           f"z {gmin[2]:.2f} .. {gmax[2]:.2f} m; total volume {total_vol:.3f} m^3")
     if args.mesh:
+        blob.close()
         with open(os.path.join(args.mesh, "index.json"), "w") as fh:
             json.dump(index, fh)
         print(f"meshes: {sum(i['tris'] for i in index)} triangles in {args.mesh}")
