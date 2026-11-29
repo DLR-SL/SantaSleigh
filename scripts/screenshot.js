@@ -6,7 +6,7 @@
 const { chromium } = require('../web/node_modules/playwright-core');
 (async () => {
   const [view = 'front', out = 'shot.png', w = '1400', h = '800', s = '1'] = process.argv.slice(2);
-  const url = process.env.VIEWER_URL || 'http://localhost:3000/SantaSleigh-CPACS/';
+  const url = process.env.VIEWER_URL || 'http://localhost:3000/SantaSleigh/';
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],

@@ -6,9 +6,9 @@ Santa Claus in his sleigh, with a sack full of presents, pulled by Rudolph and
 eight reindeer. Everything is described in [CPACS](https://cpacs.de/) and
 turned into geometry by [TiGL](https://github.com/DLR-SC/tigl).
 
-[![Build and deploy](https://github.com/DLR-SL/SantaSleigh-CPACS/actions/workflows/pages.yml/badge.svg)](https://github.com/DLR-SL/SantaSleigh-CPACS/actions/workflows/pages.yml)
+[![Build and deploy](https://github.com/DLR-SL/SantaSleigh/actions/workflows/pages.yml/badge.svg)](https://github.com/DLR-SL/SantaSleigh/actions/workflows/pages.yml)
 
-**→ [See it in your browser](https://dlr-sl.github.io/SantaSleigh-CPACS/)**
+**→ [See it in your browser](https://dlr-sl.github.io/SantaSleigh/)**
 
 ![Rudolph leading the team](images/team.png)
 
@@ -64,7 +64,7 @@ contains no meshes and no external CAD files.
 ```bash
 python3 scripts/build_sleigh.py          # regenerate cpacs/santa_sleigh.xml (standard library only)
 python scripts/export_models.py          # needs TiGL with Python bindings and pythonocc
-cd web && npm install && npm run dev     # viewer at http://localhost:5173/SantaSleigh-CPACS/
+cd web && npm install && npm run dev     # viewer at http://localhost:5173/SantaSleigh/
 ```
 
 `export_models.py` builds every component, including the mirrored sides. Each one must be a
