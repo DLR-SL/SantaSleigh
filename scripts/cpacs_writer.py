@@ -214,49 +214,72 @@ def write_segments(model, parent, uid, element_uids):
         sub_el(s, "toElementUID", element_uids[i + 1])
 
 
-class SystemElement:
-    """A predefined geometry (vehicles/systemElements/genericElements/genericElement)
-    that components instantiate by reference. Coordinates are local to the element."""
+class GeometryElement:
+    """A predefined, reusable geometry: a system element (genericElement) or a
+    deck element (seatElement, cargoContainerElement). Components and deck
+    components instantiate it by reference. Coordinates are local to the element.
 
-    def __init__(self, model, uid, name, color, description=None, mass=None):
+    Every shape gets a colour key for the viewer. TiGL builds the shapes of an
+    element in the order cuboids, ..., ellipsoids, ..., multiSegmentShapes, so
+    `colors` lists them in that order (one per solid of the built element)."""
+
+    ORDER = ("cuboids", "ellipsoids", "multiSegmentShapes")
+
+    def __init__(self, model, tag, uid, name, color, description=None, mass=None, extra=None):
         self.model, self.uid, self.color = model, model.uid(uid), color
-        self.el = ET.Element("genericElement", uID=self.uid)
+        self.el = ET.Element(tag, uID=self.uid)
         sub_el(self.el, "name", name)
         if description:
             sub_el(self.el, "description", description)
         self.geometry = sub_el(self.el, "geometry")
-        self._ellipsoids = self._shapes = None
         if mass is not None:
             sub_el(sub_el(self.el, "mass"), "mass", fmt(mass))
-        self.n_shapes = 0
+        for tag_, text in (extra or []):        # extension elements, e.g. numberOfSeats
+            sub_el(self.el, tag_, text)
+        self._groups = {}
+        self._colors = {k: [] for k in self.ORDER}
 
-    def _shape(self, sections, profile):
-        if self._shapes is None:
-            self._shapes = sub_el(self.geometry, "multiSegmentShapes")
-        self.n_shapes += 1
-        uid = f"{self.uid}_shape{self.n_shapes}"
-        shape = sub_el(self._shapes, "multiSegmentShape")
+    def _group(self, key, color):
+        if key not in self._groups:
+            self._groups[key] = sub_el(self.geometry, key)
+        self._colors[key].append(color or self.color)
+        return self._groups[key]
+
+    @property
+    def colors(self):
+        return [c for k in self.ORDER for c in self._colors[k]]
+
+    def _shape(self, sections, profile, color):
+        n = len(self._colors["multiSegmentShapes"]) + 1
+        shape = sub_el(self._group("multiSegmentShapes", color), "multiSegmentShape")
+        uid = f"{self.uid}_shape{n}"
         euids = write_sections(self.model, shape, uid, sections, profile)
         write_segments(self.model, shape, uid, euids)
 
-    def tube(self, path, widths, heights, profile="prof_round", **kw):
-        self._shape(tube_sections(path, widths, heights, **kw), profile)
+    def tube(self, path, widths, heights, profile="prof_round", color=None, **kw):
+        self._shape(tube_sections(path, widths, heights, **kw), profile, color)
 
-    def stations(self, stations, profile):
+    def stations(self, stations, profile, color=None):
         """Body along +x: stations (x, w, h, z_center, name)."""
-        self._shape([{"pos": (x, 0.0, zc), "w": w, "h": h, "name": n} for x, w, h, zc, n in stations], profile)
+        self._shape([{"pos": (x, 0.0, zc), "w": w, "h": h, "name": n} for x, w, h, zc, n in stations],
+                    profile, color)
 
-    def ellipsoid(self, center, axis, a, b, c, up=(0.0, 1.0, 0.0)):
+    def ellipsoid(self, center, axis, a, b, c, up=(0.0, 1.0, 0.0), color=None):
         """Native ellipsoid: semi-axis a along `axis`, b towards `up`, c along the third axis."""
-        if self._ellipsoids is None:
-            self._ellipsoids = sub_el(self.geometry, "ellipsoids")
-        e = sub_el(self._ellipsoids, "ellipsoid")
+        e = sub_el(self._group("ellipsoids", color), "ellipsoid")
         sub_el(e, "radiusX", fmt(a))
         if abs(b - a) > 1e-12:
             sub_el(e, "radiusY", fmt(b))
         if abs(c - a) > 1e-12:
             sub_el(e, "radiusZ", fmt(c))
         transformation(e, rotation=oriented(axis, up), translation=center)
+
+    def cuboid(self, center, size, color=None):
+        """Native cuboid with its centre at `center` (the CPACS cuboid starts at its local origin)."""
+        e = sub_el(self._group("cuboids", color), "cuboid")
+        for tag, v in zip(("lengthX", "depthY", "heightZ"), size):
+            sub_el(e, tag, fmt(v))
+        transformation(e, translation=tuple(c - 0.5 * v for c, v in zip(center, size)))
 
 
 # ------------------------------------------------------------------ XML layer
@@ -306,8 +329,10 @@ class Model:
         self.wings = []
         self.uids = set()
         self.components = []          # (uid, kind, name, color key)
-        self.system_elements = []     # SystemElement
+        self.system_elements = []     # GeometryElement (genericElement)
+        self.deck_elements = {"seatElements": [], "cargoContainerElements": []}
         self.generic_systems = []     # Element
+        self.fuel_tanks = []          # Element
 
     def uid(self, u):
         if u in self.uids:
@@ -489,9 +514,68 @@ class Model:
 
     # ----------------------------------------------------------- systems
     def system_element(self, uid, name, color, description=None, mass=None):
-        e = SystemElement(self, uid, name, color, description, mass)
+        e = GeometryElement(self, "genericElement", uid, name, color, description, mass)
         self.system_elements.append(e)
         return e
+
+    def seat_element(self, uid, name, color, seats, description=None, mass=None):
+        e = GeometryElement(self, "seatElement", uid, name, color, description, mass,
+                            extra=[("numberOfSeats", str(seats))])
+        self.deck_elements["seatElements"].append(e)
+        return e
+
+    def cargo_container_element(self, uid, name, color, description=None, mass=None):
+        e = GeometryElement(self, "cargoContainerElement", uid, name, color, description, mass)
+        self.deck_elements["cargoContainerElements"].append(e)
+        return e
+
+    def deck(self, fuselage, uid, name, deck_type, translation=(0.0, 0.0, 0.0), description=None):
+        """Deck inside a fuselage; its components are placed relative to it."""
+        decks = fuselage.find("decks")
+        if decks is None:
+            decks = sub_el(fuselage, "decks")
+        d = sub_el(decks, "deck", uID=self.uid(uid))
+        sub_el(d, "name", name)
+        if description:
+            sub_el(d, "description", description)
+        transformation(d, translation=translation)
+        sub_el(d, "deckType", deck_type)
+        return d
+
+    def deck_component(self, deck, uid, name, element, translation, rotation=None, description=None):
+        container, tag = {"seatElement": ("seatModules", "seatModule"),
+                          "cargoContainerElement": ("cargoContainers", "cargoContainer")}[element.el.tag]
+        cont = deck.find(container)
+        if cont is None:
+            cont = sub_el(deck, container)
+        c = sub_el(cont, tag, uID=self.uid(uid))
+        sub_el(c, "name", name)
+        if description:
+            sub_el(c, "description", description)
+        sub_el(c, "deckElementUID", element.uid)
+        transformation(c, rotation=rotation, translation=translation)
+        self.components.append((uid, tag, name, element.colors))
+        return c
+
+    def fuel_tank(self, uid, name, vessels, parent=None, description=None):
+        """vessels: list of (uid, name, sections, profile, color)."""
+        t = ET.Element("fuelTank", uID=self.uid(uid))
+        sub_el(t, "name", name)
+        if description:
+            sub_el(t, "description", description)
+        if parent:
+            sub_el(t, "parentUID", parent)
+        transformation(t)
+        vs = sub_el(t, "vessels")
+        for vuid, vname, sections, profile, color in vessels:
+            v = sub_el(vs, "vessel", uID=self.uid(vuid))
+            sub_el(v, "name", vname)
+            transformation(v)
+            euids = write_sections(self, v, vuid, sections, profile)
+            write_segments(self, v, vuid, euids)
+            self.components.append((vuid, "vessel", vname, color))
+        self.fuel_tanks.append(t)
+        return t
 
     def generic_system(self, uid, name, description=None):
         g = ET.Element("genericSystem", uID=self.uid(uid))
@@ -512,7 +596,7 @@ class Model:
         if parent:
             sub_el(c, "parentUID", parent)
         transformation(c, rotation=rotation, translation=translation)
-        self.components.append((uid, "component", name, element.color))
+        self.components.append((uid, "component", name, element.colors))
         return c
 
     # ----------------------------------------------------------- output
@@ -530,6 +614,8 @@ class Model:
         if self.wings:
             w = sub_el(model, "wings")
             w.extend(self.wings)
+        if self.fuel_tanks:
+            sub_el(model, "fuelTanks").extend(self.fuel_tanks)
         if self.generic_systems:
             sub_el(sub_el(model, "systems"), "genericSystems").extend(self.generic_systems)
         if global_el is not None:
@@ -539,6 +625,11 @@ class Model:
             sub_el(profiles, "fuselageProfiles").extend(self.fuselage_profiles)
         if self.wing_airfoils:
             sub_el(profiles, "wingAirfoils").extend(self.wing_airfoils)
+        if any(self.deck_elements.values()):
+            de = sub_el(vehicles, "deckElements")
+            for key, elements in self.deck_elements.items():
+                if elements:
+                    sub_el(de, key).extend(e.el for e in elements)
         if self.system_elements:
             sub_el(sub_el(vehicles, "systemElements"), "genericElements").extend(e.el for e in self.system_elements)
         ET.indent(root, space="    ")

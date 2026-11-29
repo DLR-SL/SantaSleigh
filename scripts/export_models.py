@@ -42,6 +42,14 @@ def solids(shape):
     return n
 
 
+def list_solids(shape):
+    out, e = [], TopExp_Explorer(shape, TopAbs_SOLID)
+    while e.More():
+        out.append(e.Current())
+        e.Next()
+    return out
+
+
 def mesh(shape, deflection):
     BRepMesh_IncrementalMesh(shape, deflection, False, 0.3, True)
     verts, tris = [], []
@@ -85,27 +93,27 @@ def main():
 
     comps = [("fuselage", cfg.get_fuselage(i)) for i in range(1, cfg.get_fuselage_count() + 1)]
     comps += [("wing", cfg.get_wing(i)) for i in range(1, cfg.get_wing_count() + 1)]
+    comps = [(k, c, c.get_uid()) for k, c in comps]
     # instances of system elements (generic systems); TiGL registers them in its uID manager
     uid_mgr = cfg.get_uidmanager()
-    systems = "/cpacs/vehicles/aircraft/model[1]/systems/genericSystems"
-    n_sys = tixi.getNamedChildrenCount(systems, "genericSystem") if tixi.checkElement(systems) else 0
-    for i in range(1, n_sys + 1):
-        base = f"{systems}/genericSystem[{i}]/components"
-        if not tixi.checkElement(base):
-            continue
-        for k in range(1, tixi.getNamedChildrenCount(base, "component") + 1):
-            uid = tixi.getTextAttribute(f"{base}/component[{k}]", "uID")
-            comps.append(("component", uid_mgr.get_geometric_component(uid)))
+    # instances of system and deck elements and fuel tank vessels; TiGL registers them in its uID manager
+    import xml.etree.ElementTree as ET
+    model = ET.parse(args.file).getroot().find("vehicles/aircraft/model")
+    for path, kind in ((".//genericSystem/components/component", "component"),
+                       (".//deck/seatModules/seatModule", "component"),
+                       (".//deck/cargoContainers/cargoContainer", "component"),
+                       ("fuelTanks/fuelTank/vessels/vessel", "vessel")):
+        for node in model.findall(path):
+            comps.append((kind, uid_mgr.get_geometric_component(node.get("uID")), node.get("uID")))
 
     problems, shapes, index, total_vol = [], [], [], 0.0
     if args.mesh:
         os.makedirs(args.mesh, exist_ok=True)
     gmin, gmax = [1e9] * 3, [-1e9] * 3
-    for kind, c in comps:
-        uid = c.get_uid()
+    for kind, c, uid in comps:
         try:
             variants = [("", c.get_loft())]
-            if kind != "component" and c.get_symmetry_axis() != tigl3.configuration.TIGL_NO_SYMMETRY:
+            if kind in ("fuselage", "wing") and c.get_symmetry_axis() != tigl3.configuration.TIGL_NO_SYMMETRY:
                 # base-class call: the SWIG overload of CCPACSWing.get_mirrored_loft() fails from Python
                 variants.append(("_mirrored", tigl3.configuration.CTiglRelativelyPositionedComponent.get_mirrored_loft(c)))
         except Exception as exc:     # noqa: BLE001
@@ -129,14 +137,18 @@ def main():
             gmax = [max(a, b) for a, b in zip(gmax, (x1, y1, z1))]
             shapes.append(loft)
             if args.mesh:
-                v, t = mesh(shape, args.deflection)
-                fn = f"{uid}{suffix}.bin"
-                with open(os.path.join(args.mesh, fn), "wb") as fh:
-                    fh.write(struct.pack(f"<{3 * len(v)}f", *[x for p in v for x in p]))
-                    fh.write(struct.pack(f"<{3 * len(t)}I", *[i for tr in t for i in tr]))
-                index.append({"uid": uid, "file": fn, "verts": len(v), "tris": len(t)})
-    print(f"components: {len(comps)} ({sum(k == 'fuselage' for k, _ in comps)} fuselages, "
-          f"{sum(k == 'wing' for k, _ in comps)} wings, {sum(k == 'component' for k, _ in comps)} system components), "
+                # one mesh per solid: the shapes of an element have their own colours in the viewer
+                parts = list_solids(shape) if kind == "component" else [shape]
+                for k, part in enumerate(parts):
+                    v, t = mesh(part, args.deflection)
+                    fn = f"{uid}{suffix}" + (f"_{k}" if kind == "component" else "") + ".bin"
+                    with open(os.path.join(args.mesh, fn), "wb") as fh:
+                        fh.write(struct.pack(f"<{3 * len(v)}f", *[x for p in v for x in p]))
+                        fh.write(struct.pack(f"<{3 * len(t)}I", *[i for tr in t for i in tr]))
+                    index.append({"uid": uid, "part": k, "file": fn, "verts": len(v), "tris": len(t)})
+    print(f"components: {len(comps)} ({sum(k == 'fuselage' for k, _, _ in comps)} fuselages, "
+          f"{sum(k == 'wing' for k, _, _ in comps)} wings, {sum(k == 'component' for k, _, _ in comps)} system/deck components, "
+          f"{sum(k == 'vessel' for k, _, _ in comps)} vessels), "
           f"bodies built: {len(shapes)}")
     print(f"bounding box: x {gmin[0]:.2f} .. {gmax[0]:.2f}, y {gmin[1]:.2f} .. {gmax[1]:.2f}, "
           f"z {gmin[2]:.2f} .. {gmax[2]:.2f} m; total volume {total_vol:.3f} m^3")

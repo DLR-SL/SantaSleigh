@@ -29,600 +29,422 @@
   "name": "Runner strut 3",
   "color": "gold"
  },
- "sleigh_cushion": {
-  "kind": "fuselage",
-  "name": "Seat cushion",
-  "color": "velvet"
+ "seat_santa": {
+  "kind": "seatModule",
+  "name": "Seat 1A (window and aisle)",
+  "colors": [
+   "velvet",
+   "gold",
+   "skin",
+   "rosy",
+   "black",
+   "black",
+   "white",
+   "white",
+   "black",
+   "black",
+   "black",
+   "black",
+   "santa_red",
+   "black",
+   "white",
+   "santa_red",
+   "white",
+   "santa_red",
+   "santa_red",
+   "santa_red",
+   "santa_red"
+  ]
  },
- "santa_torso": {
-  "kind": "fuselage",
-  "name": "Santa's coat",
-  "color": "santa_red"
- },
- "santa_belt": {
-  "kind": "fuselage",
-  "name": "Santa's belt",
-  "color": "black"
- },
- "santa_buckle": {
-  "kind": "fuselage",
-  "name": "Belt buckle",
-  "color": "gold"
- },
- "santa_head": {
-  "kind": "fuselage",
-  "name": "Santa's head",
-  "color": "skin"
- },
- "santa_nose": {
-  "kind": "fuselage",
-  "name": "Santa's nose",
-  "color": "rosy"
- },
- "santa_eye": {
-  "kind": "fuselage",
-  "name": "Santa's eye",
-  "color": "black"
- },
- "santa_beard": {
-  "kind": "fuselage",
-  "name": "Santa's beard",
-  "color": "white"
- },
- "santa_moustache": {
-  "kind": "fuselage",
-  "name": "Santa's moustache",
-  "color": "white"
- },
- "santa_hat": {
-  "kind": "fuselage",
-  "name": "Santa's hat",
-  "color": "santa_red"
- },
- "santa_hat_rim": {
-  "kind": "fuselage",
-  "name": "Fur rim of the hat",
-  "color": "white"
- },
- "santa_pompom": {
-  "kind": "fuselage",
-  "name": "Pompom",
-  "color": "white"
- },
- "santa_arm": {
-  "kind": "fuselage",
-  "name": "Santa's arm",
-  "color": "santa_red"
- },
- "santa_mitten": {
-  "kind": "fuselage",
-  "name": "Mitten",
-  "color": "black"
- },
- "santa_leg": {
-  "kind": "fuselage",
-  "name": "Santa's leg",
-  "color": "santa_red"
- },
- "santa_boot": {
-  "kind": "fuselage",
-  "name": "Boot",
-  "color": "black"
- },
- "sack": {
-  "kind": "fuselage",
-  "name": "Sack of presents",
+ "present_tank_sack": {
+  "kind": "vessel",
+  "name": "Sack",
   "color": "sack"
  },
- "sack_rope": {
-  "kind": "fuselage",
-  "name": "Rope around the sack",
+ "present_tank_seal": {
+  "kind": "vessel",
+  "name": "Seal (rope, hand-tied)",
   "color": "gold"
  },
- "gift1": {
-  "kind": "fuselage",
-  "name": "Present 1",
-  "color": "gift_green"
+ "present1": {
+  "kind": "cargoContainer",
+  "name": "Present, medium no. 1",
+  "colors": [
+   "gift_green",
+   "gold",
+   "gold",
+   "gold",
+   "gold"
+  ]
  },
- "gift1_ribbon_x": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "gold"
+ "present2": {
+  "kind": "cargoContainer",
+  "name": "Present, large no. 2",
+  "colors": [
+   "gift_blue",
+   "white",
+   "white",
+   "white",
+   "white"
+  ]
  },
- "gift1_ribbon_y": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "gold"
+ "present3": {
+  "kind": "cargoContainer",
+  "name": "Present, small no. 3",
+  "colors": [
+   "gift_purple",
+   "gold",
+   "gold",
+   "gold",
+   "gold"
+  ]
  },
- "gift1_bow1": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "gold"
+ "present4": {
+  "kind": "cargoContainer",
+  "name": "Present, golden no. 4",
+  "colors": [
+   "gold",
+   "santa_red",
+   "santa_red",
+   "santa_red",
+   "santa_red"
+  ]
  },
- "gift1_bow2": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "gold"
+ "present5": {
+  "kind": "cargoContainer",
+  "name": "Present, small no. 5",
+  "colors": [
+   "gift_purple",
+   "gold",
+   "gold",
+   "gold",
+   "gold"
+  ]
  },
- "gift2": {
-  "kind": "fuselage",
-  "name": "Present 2",
-  "color": "gift_blue"
- },
- "gift2_ribbon_x": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "white"
- },
- "gift2_ribbon_y": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "white"
- },
- "gift2_bow1": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "white"
- },
- "gift2_bow2": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "white"
- },
- "gift3": {
-  "kind": "fuselage",
-  "name": "Present 3",
-  "color": "gift_purple"
- },
- "gift3_ribbon_x": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "gold"
- },
- "gift3_ribbon_y": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "gold"
- },
- "gift3_bow1": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "gold"
- },
- "gift3_bow2": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "gold"
- },
- "gift4": {
-  "kind": "fuselage",
-  "name": "Present 4",
-  "color": "gold"
- },
- "gift4_ribbon_x": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "santa_red"
- },
- "gift4_ribbon_y": {
-  "kind": "fuselage",
-  "name": "Ribbon",
-  "color": "santa_red"
- },
- "gift4_bow1": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "santa_red"
- },
- "gift4_bow2": {
-  "kind": "fuselage",
-  "name": "Bow loop",
-  "color": "santa_red"
- },
- "donner_body": {
+ "donner": {
   "kind": "component",
-  "name": "Donner: Body",
-  "color": "fur"
- },
- "donner_hooves": {
-  "kind": "component",
-  "name": "Donner: Hooves",
-  "color": "hoof"
- },
- "donner_face": {
-  "kind": "component",
-  "name": "Donner: Eyes and nose",
-  "color": "black"
- },
- "donner_ears": {
-  "kind": "component",
-  "name": "Donner: Ears",
-  "color": "fur_dark"
- },
- "donner_antlers": {
-  "kind": "component",
-  "name": "Donner: Antlers",
-  "color": "antler"
- },
- "donner_tail": {
-  "kind": "component",
-  "name": "Donner: Tail",
-  "color": "white"
- },
- "donner_harness": {
-  "kind": "component",
-  "name": "Donner: Collar and belly band",
-  "color": "santa_red"
- },
- "donner_bell": {
-  "kind": "component",
-  "name": "Donner: Bell",
-  "color": "gold"
+  "name": "Donner",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "donner_trace_r": {
   "kind": "fuselage",
   "name": "Donner trace",
   "color": "leather"
  },
- "blitzen_body": {
+ "blitzen": {
   "kind": "component",
-  "name": "Blitzen: Body",
-  "color": "fur"
- },
- "blitzen_hooves": {
-  "kind": "component",
-  "name": "Blitzen: Hooves",
-  "color": "hoof"
- },
- "blitzen_face": {
-  "kind": "component",
-  "name": "Blitzen: Eyes and nose",
-  "color": "black"
- },
- "blitzen_ears": {
-  "kind": "component",
-  "name": "Blitzen: Ears",
-  "color": "fur_dark"
- },
- "blitzen_antlers": {
-  "kind": "component",
-  "name": "Blitzen: Antlers",
-  "color": "antler"
- },
- "blitzen_tail": {
-  "kind": "component",
-  "name": "Blitzen: Tail",
-  "color": "white"
- },
- "blitzen_harness": {
-  "kind": "component",
-  "name": "Blitzen: Collar and belly band",
-  "color": "santa_red"
- },
- "blitzen_bell": {
-  "kind": "component",
-  "name": "Blitzen: Bell",
-  "color": "gold"
+  "name": "Blitzen",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "blitzen_trace_l": {
   "kind": "fuselage",
   "name": "Blitzen trace",
   "color": "leather"
  },
- "comet_body": {
+ "comet": {
   "kind": "component",
-  "name": "Comet: Body",
-  "color": "fur"
- },
- "comet_hooves": {
-  "kind": "component",
-  "name": "Comet: Hooves",
-  "color": "hoof"
- },
- "comet_face": {
-  "kind": "component",
-  "name": "Comet: Eyes and nose",
-  "color": "black"
- },
- "comet_ears": {
-  "kind": "component",
-  "name": "Comet: Ears",
-  "color": "fur_dark"
- },
- "comet_antlers": {
-  "kind": "component",
-  "name": "Comet: Antlers",
-  "color": "antler"
- },
- "comet_tail": {
-  "kind": "component",
-  "name": "Comet: Tail",
-  "color": "white"
- },
- "comet_harness": {
-  "kind": "component",
-  "name": "Comet: Collar and belly band",
-  "color": "santa_red"
- },
- "comet_bell": {
-  "kind": "component",
-  "name": "Comet: Bell",
-  "color": "gold"
+  "name": "Comet",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "comet_trace_r": {
   "kind": "fuselage",
   "name": "Comet trace",
   "color": "leather"
  },
- "cupid_body": {
+ "cupid": {
   "kind": "component",
-  "name": "Cupid: Body",
-  "color": "fur"
- },
- "cupid_hooves": {
-  "kind": "component",
-  "name": "Cupid: Hooves",
-  "color": "hoof"
- },
- "cupid_face": {
-  "kind": "component",
-  "name": "Cupid: Eyes and nose",
-  "color": "black"
- },
- "cupid_ears": {
-  "kind": "component",
-  "name": "Cupid: Ears",
-  "color": "fur_dark"
- },
- "cupid_antlers": {
-  "kind": "component",
-  "name": "Cupid: Antlers",
-  "color": "antler"
- },
- "cupid_tail": {
-  "kind": "component",
-  "name": "Cupid: Tail",
-  "color": "white"
- },
- "cupid_harness": {
-  "kind": "component",
-  "name": "Cupid: Collar and belly band",
-  "color": "santa_red"
- },
- "cupid_bell": {
-  "kind": "component",
-  "name": "Cupid: Bell",
-  "color": "gold"
+  "name": "Cupid",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "cupid_trace_l": {
   "kind": "fuselage",
   "name": "Cupid trace",
   "color": "leather"
  },
- "prancer_body": {
+ "prancer": {
   "kind": "component",
-  "name": "Prancer: Body",
-  "color": "fur"
- },
- "prancer_hooves": {
-  "kind": "component",
-  "name": "Prancer: Hooves",
-  "color": "hoof"
- },
- "prancer_face": {
-  "kind": "component",
-  "name": "Prancer: Eyes and nose",
-  "color": "black"
- },
- "prancer_ears": {
-  "kind": "component",
-  "name": "Prancer: Ears",
-  "color": "fur_dark"
- },
- "prancer_antlers": {
-  "kind": "component",
-  "name": "Prancer: Antlers",
-  "color": "antler"
- },
- "prancer_tail": {
-  "kind": "component",
-  "name": "Prancer: Tail",
-  "color": "white"
- },
- "prancer_harness": {
-  "kind": "component",
-  "name": "Prancer: Collar and belly band",
-  "color": "santa_red"
- },
- "prancer_bell": {
-  "kind": "component",
-  "name": "Prancer: Bell",
-  "color": "gold"
+  "name": "Prancer",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "prancer_trace_r": {
   "kind": "fuselage",
   "name": "Prancer trace",
   "color": "leather"
  },
- "vixen_body": {
+ "vixen": {
   "kind": "component",
-  "name": "Vixen: Body",
-  "color": "fur"
- },
- "vixen_hooves": {
-  "kind": "component",
-  "name": "Vixen: Hooves",
-  "color": "hoof"
- },
- "vixen_face": {
-  "kind": "component",
-  "name": "Vixen: Eyes and nose",
-  "color": "black"
- },
- "vixen_ears": {
-  "kind": "component",
-  "name": "Vixen: Ears",
-  "color": "fur_dark"
- },
- "vixen_antlers": {
-  "kind": "component",
-  "name": "Vixen: Antlers",
-  "color": "antler"
- },
- "vixen_tail": {
-  "kind": "component",
-  "name": "Vixen: Tail",
-  "color": "white"
- },
- "vixen_harness": {
-  "kind": "component",
-  "name": "Vixen: Collar and belly band",
-  "color": "santa_red"
- },
- "vixen_bell": {
-  "kind": "component",
-  "name": "Vixen: Bell",
-  "color": "gold"
+  "name": "Vixen",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "vixen_trace_l": {
   "kind": "fuselage",
   "name": "Vixen trace",
   "color": "leather"
  },
- "dasher_body": {
+ "dasher": {
   "kind": "component",
-  "name": "Dasher: Body",
-  "color": "fur"
- },
- "dasher_hooves": {
-  "kind": "component",
-  "name": "Dasher: Hooves",
-  "color": "hoof"
- },
- "dasher_face": {
-  "kind": "component",
-  "name": "Dasher: Eyes and nose",
-  "color": "black"
- },
- "dasher_ears": {
-  "kind": "component",
-  "name": "Dasher: Ears",
-  "color": "fur_dark"
- },
- "dasher_antlers": {
-  "kind": "component",
-  "name": "Dasher: Antlers",
-  "color": "antler"
- },
- "dasher_tail": {
-  "kind": "component",
-  "name": "Dasher: Tail",
-  "color": "white"
- },
- "dasher_harness": {
-  "kind": "component",
-  "name": "Dasher: Collar and belly band",
-  "color": "santa_red"
- },
- "dasher_bell": {
-  "kind": "component",
-  "name": "Dasher: Bell",
-  "color": "gold"
+  "name": "Dasher",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "dasher_trace_r": {
   "kind": "fuselage",
   "name": "Dasher trace",
   "color": "leather"
  },
- "dancer_body": {
+ "dancer": {
   "kind": "component",
-  "name": "Dancer: Body",
-  "color": "fur"
- },
- "dancer_hooves": {
-  "kind": "component",
-  "name": "Dancer: Hooves",
-  "color": "hoof"
- },
- "dancer_face": {
-  "kind": "component",
-  "name": "Dancer: Eyes and nose",
-  "color": "black"
- },
- "dancer_ears": {
-  "kind": "component",
-  "name": "Dancer: Ears",
-  "color": "fur_dark"
- },
- "dancer_antlers": {
-  "kind": "component",
-  "name": "Dancer: Antlers",
-  "color": "antler"
- },
- "dancer_tail": {
-  "kind": "component",
-  "name": "Dancer: Tail",
-  "color": "white"
- },
- "dancer_harness": {
-  "kind": "component",
-  "name": "Dancer: Collar and belly band",
-  "color": "santa_red"
- },
- "dancer_bell": {
-  "kind": "component",
-  "name": "Dancer: Bell",
-  "color": "gold"
+  "name": "Dancer",
+  "colors": [
+   "black",
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "dancer_trace_l": {
   "kind": "fuselage",
   "name": "Dancer trace",
   "color": "leather"
  },
- "rudolph_body": {
+ "rudolph": {
   "kind": "component",
-  "name": "Rudolph: Body",
-  "color": "fur"
- },
- "rudolph_hooves": {
-  "kind": "component",
-  "name": "Rudolph: Hooves",
-  "color": "hoof"
- },
- "rudolph_face": {
-  "kind": "component",
-  "name": "Rudolph: Eyes and nose",
-  "color": "black"
- },
- "rudolph_ears": {
-  "kind": "component",
-  "name": "Rudolph: Ears",
-  "color": "fur_dark"
- },
- "rudolph_antlers": {
-  "kind": "component",
-  "name": "Rudolph: Antlers",
-  "color": "antler"
- },
- "rudolph_tail": {
-  "kind": "component",
-  "name": "Rudolph: Tail",
-  "color": "white"
- },
- "rudolph_harness": {
-  "kind": "component",
-  "name": "Rudolph: Collar and belly band",
-  "color": "santa_red"
- },
- "rudolph_bell": {
-  "kind": "component",
-  "name": "Rudolph: Bell",
-  "color": "gold"
+  "name": "Rudolph",
+  "colors": [
+   "black",
+   "black",
+   "fur_dark",
+   "fur_dark",
+   "hoof",
+   "hoof",
+   "hoof",
+   "hoof",
+   "white",
+   "gold",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "fur",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "antler",
+   "santa_red",
+   "santa_red"
+  ]
  },
  "rudolph_nose": {
   "kind": "component",
-  "name": "Rudolph: Red nose",
-  "color": "rudolph_red"
+  "name": "Rudolph's nose",
+  "colors": [
+   "rudolph_red"
+  ]
  },
  "rudolph_trace_l": {
   "kind": "fuselage",

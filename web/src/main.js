@@ -144,7 +144,8 @@ await Promise.all(index.map(async (e) => {
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, 0, 3 * e.verts), 3));
   g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, 12 * e.verts, 3 * e.tris), 1));
   g.computeVertexNormals();
-  const mesh = new THREE.Mesh(g, material((parts[e.uid] || {}).color));
+  const info = parts[e.uid] || {};
+  const mesh = new THREE.Mesh(g, material(info.colors ? info.colors[e.part] : info.color));
   mesh.castShadow = mesh.receiveShadow = true;
   mesh.name = e.uid;
   model.add(mesh);
